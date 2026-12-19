@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kaarz — logiciel de gestion pour les indépendants de l'automobile</title>
-<meta name="description" content="Pour les garagistes indépendants, mécaniciens mobiles, poseurs de pare-brise et débosseleurs : devis, ordres de réparation, factures conformes, agenda et stock au même endroit. Essai gratuit 14 jours, puis 49,90 € HT par mois, sans engagement.">
+<meta name="description" content="Pour les garagistes indépendants, mécaniciens mobiles, poseurs de pare-brise et débosseleurs : devis, ordres de réparation, factures conformes, agenda et stock au même endroit. Essai gratuit 14 jours sans CB, puis 49,99 € HT par mois ou 499 € HT par an (2 mois offerts).">
 <meta name="theme-color" content="#0F1C2E">
 <meta property="og:title" content="Kaarz — le logiciel simple des indépendants de l'automobile">
-<meta property="og:description" content="Plaque, devis, ordre de réparation, facture. Essai gratuit 14 jours, puis 49,90 € HT par mois.">
+<meta property="og:description" content="Plaque, devis, ordre de réparation, facture. Essai gratuit 14 jours sans CB, puis 49,99 € HT par mois ou 499 € HT par an.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23FFC20E'/%3E%3Cpath d='M9 7v14M9 14l9-7M9 14l9 7' stroke='%230F1C2E' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,10 +209,18 @@ header::before{content:"";position:absolute;inset:auto -10% -40% auto;width:720p
 .price{background:var(--ink);color:#fff;border-radius:28px;padding:40px;box-shadow:0 36px 70px -34px rgba(15,28,46,.7);position:relative;overflow:hidden}
 .price::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,194,14,.35),transparent)}
 .price .n{font-family:var(--disp);font-weight:700;font-size:72px;line-height:1;letter-spacing:-.035em}
-.price .n small{font-size:20px;font-weight:500;color:var(--soft);letter-spacing:0}
+.price .n small{white-space:nowrap;font-size:20px;font-weight:500;color:var(--soft);letter-spacing:0}
 .price ul{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:12px}
 .price li{display:flex;gap:12px}
 .price li::before{content:"✓";color:var(--sun);font-weight:700}
+.plans{display:grid;gap:18px}
+.price .plan{font-family:var(--disp);font-weight:600;font-size:18px;color:var(--sun);margin-bottom:8px}
+.price .eq{margin:10px 0 24px;color:var(--soft)}
+.price.best{border:2px solid var(--sun)}
+.price .pill{position:absolute;top:22px;right:22px;z-index:1;padding:6px 14px;border-radius:999px;background:var(--sun);color:var(--ink);font-size:14px;font-weight:600}
+.plans-note{color:var(--mute);font-size:15px;text-align:center}
+.nocb{display:inline-block;background:var(--ink);color:var(--sun);border-radius:6px;padding:1px 8px;font-weight:700}
+.hero .fine .nocb{background:var(--sun);color:var(--ink);margin-right:6px}
 .reass{display:grid;gap:22px}
 .reass b{font-family:var(--disp);font-size:20px;letter-spacing:-.01em}
 .reass p{color:var(--mute);margin-top:4px}
@@ -264,7 +272,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   .who>div:nth-child(even){padding-left:0;border-left:0}
   .who>div+div{border-top:1px solid #C9D2DD}
   .kb{grid-template-columns:1fr}
-  .price{padding:30px 24px}.price .n{font-size:60px}
+  .price{padding:30px 24px}.price .n{font-size:46px}.price .n small{font-size:17px}
+  .price .pill{position:static;display:inline-block;margin-bottom:14px}
+  .price .btn{padding:16px 12px;font-size:16px}
+  .top{font-size:13.5px;line-height:1.7}
   .tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}
   .tab{white-space:nowrap}
   .demo{padding:18px}
@@ -293,7 +304,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </head>
 <body>
 
-<div class="top">Essai gratuit 14 jours · puis 49,90 € HT par mois · sans engagement</div>
+<div class="top"><span>Essai gratuit 14 jours</span> · <strong class="nocb">Sans CB</strong> · <span>49,99&nbsp;€&nbsp;HT/mois ou 499&nbsp;€&nbsp;HT/an, 2&nbsp;mois offerts</span></div>
 
 <header>
   <div class="wrap">
@@ -319,7 +330,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
           <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:hero">Essayer gratuitement 14 jours</a>
           <a class="lnk" href="#comment">Voir les écrans</a>
         </div>
-        <p class="fine">Puis 49,90 € HT par mois. Sans engagement, rien à installer.</p>
+        <p class="fine"><strong class="nocb">Sans CB</strong> Puis 49,99 € HT par mois, ou 499 € HT par an (2 mois offerts). Rien à installer.</p>
         <div class="proof">
           <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#FFC20E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Factures avec les mentions légales</span>
           <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#FFC20E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>IBAN et RIB en pied de facture</span>
@@ -517,25 +528,29 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <section class="price-s" id="tarif">
   <div class="wrap price-box">
     <div>
-      <h2 class="d h2 rv">Un seul tarif, simple</h2>
-      <p class="lead rv" style="margin:14px 0 34px">Vous essayez 14 jours gratuitement, puis vous décidez.</p>
+      <h2 class="d h2 rv">Deux formules, au choix</h2>
+      <p class="lead rv" style="margin:14px 0 34px">Vous essayez 14 jours gratuitement, sans carte bancaire, puis vous choisissez votre formule.</p>
       <div class="reass rv">
-        <div><b>Sans engagement</b><p>Vous arrêtez quand vous voulez.</p></div>
-        <div><b>Rien à installer</b><p>Vous ouvrez Kaarz dans le navigateur, sur ordinateur ou téléphone.</p></div>
+        <div><b>Sans CB pour l'essai</b><p>Aucune carte demandée à l'inscription.</p></div>
+        <div><b>Tout est inclus</b><p>Clients, véhicules et plaque, devis, OR et factures, agenda, stock, statistiques et comptes employés. Les deux formules donnent accès à tout.</p></div>
         <div><b>Rien sans votre accord</b><p>Après l'essai, c'est vous qui choisissez de continuer.</p></div>
       </div>
     </div>
-    <div class="price rv">
-      <p class="n">49,90 €<small> HT / mois</small></p>
-      <p style="margin:10px 0 0;color:var(--soft)">après 14 jours d'essai gratuit</p>
-      <ul>
-        <li>Clients, véhicules et recherche par plaque</li>
-        <li>Devis, ordres de réparation et factures</li>
-        <li>Agenda et un planning par mécanicien</li>
-        <li>Stock et statistiques d'activité</li>
-        <li>Comptes pour vos employés</li>
-      </ul>
-      <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:pricing" style="display:flex">Essayer gratuitement 14 jours</a>
+    <div class="plans rv">
+      <div class="price">
+        <p class="plan">Mensuel</p>
+        <p class="n">49,99 €<small> HT / mois</small></p>
+        <p class="eq">soit 599,88 € HT par an · sans engagement</p>
+        <a class="btn" href="https://kaarz-black.vercel.app/signup" data-track="cta:pricing-mensuel" style="display:flex">Essayer gratuitement 14 jours</a>
+      </div>
+      <div class="price best">
+        <span class="pill">2 mois offerts</span>
+        <p class="plan">Annuel</p>
+        <p class="n">499 €<small> HT / an</small></p>
+        <p class="eq">au lieu de 599,88 € HT, soit 100,88 € d'économie</p>
+        <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:pricing-annuel" style="display:flex">Essayer gratuitement 14 jours</a>
+      </div>
+      <p class="plans-note">Les deux formules démarrent par 14 jours d'essai gratuit, sans CB.</p>
     </div>
   </div>
 </section>
@@ -548,16 +563,17 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <details class="q"><summary>J'ai déjà un autre logiciel.</summary><p>Kaarz fonctionne seul, sans branchement à installer. Vous pouvez commencer avec vos nouveaux clients, puis basculer le reste quand vous voulez.</p></details>
     <details class="q"><summary>Les factures sont-elles en règle&nbsp;?</summary><p>Elles reprennent les mentions habituelles : vos informations d'entreprise, celles du client, la TVA, les conditions de paiement, et votre IBAN en pied de page. Une facture émise ne peut plus être modifiée. Vérifiez toujours vos mentions avec votre comptable.</p></details>
     <details class="q"><summary>Mes employés peuvent-ils s'en servir&nbsp;?</summary><p>Oui, et chaque mécanicien a sa propre ligne de planning dans l'agenda.</p></details>
-    <details class="q"><summary>Que se passe-t-il à la fin des 14 jours&nbsp;?</summary><p>Vous choisissez de passer à l'abonnement ou non. Rien n'est facturé sans votre accord.</p></details>
+    <details class="q"><summary>Faut-il une carte bancaire pour l'essai&nbsp;?</summary><p>Non. L'essai de 14 jours se fait sans CB.</p></details>
+    <details class="q"><summary>Que se passe-t-il à la fin des 14 jours&nbsp;?</summary><p>Vous choisissez de passer à l'abonnement ou non : mensuel à 49,99 € HT par mois, ou annuel à 499 € HT par an (2 mois offerts). Rien n'est facturé sans votre accord.</p></details>
     <details class="q"><summary>Faut-il installer un logiciel&nbsp;?</summary><p>Non. Vous ouvrez Kaarz dans votre navigateur et vous vous connectez avec votre compte.</p></details>
-    <details class="q"><summary>Puis-je arrêter quand je veux&nbsp;?</summary><p>Oui, l'abonnement est sans engagement.</p></details>
+    <details class="q"><summary>Puis-je arrêter quand je veux&nbsp;?</summary><p>Oui, la formule mensuelle est sans engagement. La formule annuelle est payée pour un an.</p></details>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap">
     <h2 class="d">Faites votre prochain devis avec Kaarz</h2>
-    <p>14 jours pour l'essayer, puis 49,90 € HT par mois si vous le gardez.</p>
+    <p>14 jours pour l'essayer, sans CB. Puis 49,99 € HT par mois, ou 499 € HT par an si vous le gardez.</p>
     <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:final">Essayer gratuitement 14 jours</a>
   </div>
 </section>
