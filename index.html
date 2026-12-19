@@ -655,7 +655,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 })();
 </script>
 <div class="cc" id="kzCc" role="dialog" aria-live="polite" aria-label="Cookies et mesure d'audience" hidden>
-  <p><b>On mesure l'audience de ce site.</b> Sans votre accord, uniquement de façon anonyme. Si vous acceptez, un identifiant est gardé 13 mois pour suivre votre parcours sur le site et le relier à votre compte si vous vous inscrivez. Aucune publicité, aucun partage. <a href="https://kaarz-black.vercel.app/confidentialite">En savoir plus</a></p>
+  <p><b>On mesure l'audience de ce site.</b> Sans votre accord, uniquement de façon anonyme. Si vous acceptez, un identifiant est gardé 13 mois pour suivre votre parcours sur le site et le relier à votre compte si vous vous inscrivez, et le pixel Meta (Facebook, Instagram) est activé pour mesurer nos publicités. <a href="https://kaarz-black.vercel.app/confidentialite">En savoir plus</a></p>
   <div class="cc-b"><button type="button" class="no" id="kzNo">Refuser</button><button type="button" class="yes" id="kzYes">Accepter</button></div>
 </div>
 
@@ -663,6 +663,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 /* Mesure d'audience Kaarz (données stockées dans la base Kaarz, aucun outil tiers).
    - Sans consentement : événements anonymes (pages, source, clics, défilement, temps), ni cookie ni identifiant.
    - Avec consentement : identifiant aléatoire gardé 13 mois (localStorage), joint aux événements et transmis à l'inscription.
+   - Avec consentement seulement : pixel Meta (PageView ici, StartTrial côté appli après inscription, signalé par mc=1).
    Le choix lui-même est mémorisé (nécessaire pour ne pas redemander) et expire aussi au bout de 13 mois. */
 (function(){
   var API='https://kaarz-black.vercel.app/api/t',APP='https://kaarz-black.vercel.app',TTL=395*864e5;
@@ -679,6 +680,17 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   if(choice&&!(Date.now()-choice.t<TTL)){choice=null;del('kz_consent');del('kz_vid')}
   var vid=choice&&choice.v==='accept'?get('kz_vid'):null;
   if(choice&&choice.v==='accept'&&!vid){vid=uuid();put('kz_vid',vid)}
+
+  /* pixel Meta : jamais chargé avant « Accepter » */
+  var PIXEL='1714285153081115';
+  function pixel(){
+    if(window.fbq){fbq('consent','grant');return}
+    var f=window.fbq=window._fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};
+    f.push=f;f.loaded=true;f.version='2.0';f.queue=[];
+    var s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/fr_FR/fbevents.js';document.head.appendChild(s);
+    fbq('init',PIXEL);fbq('track','PageView');
+  }
+  if(vid)pixel();
 
   var q=new URLSearchParams(location.search),utm={};
   ['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=q.get(k);if(v)utm[k]=v.slice(0,80)});
@@ -701,6 +713,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       for(var k in utm)u.searchParams.set(k,utm[k]);
       if(ref)u.searchParams.set('ref',ref);else u.searchParams.delete('ref');
       if(vid)u.searchParams.set('lpv',vid);else u.searchParams.delete('lpv');
+      u.searchParams.set('mc',vid?'1':'0');
+      if(vid&&q.get('fbclid'))u.searchParams.set('fbclid',q.get('fbclid').slice(0,500));else u.searchParams.delete('fbclid');
       a.href=u.toString();
     });
   }
@@ -747,7 +761,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   var cc=document.getElementById('kzCc');
   function decide(v){
     put('kz_consent',JSON.stringify({v:v,t:Date.now()}));
-    if(v==='accept'){vid=get('kz_vid')||uuid();put('kz_vid',vid)}else{vid=null;del('kz_vid')}
+    if(v==='accept'){vid=get('kz_vid')||uuid();put('kz_vid',vid);pixel()}else{vid=null;del('kz_vid');if(window.fbq)fbq('consent','revoke')}
     cc.hidden=true;decorate();
     var ce={name:v,referrer:ref||null,device:device};for(var k in utm)ce[k]=utm[k];track('consent',ce);flush();
   }
