@@ -692,6 +692,24 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   }
   if(vid)pixel();
 
+  /* VisiteQualifiee (article ecomads.fr/ressources/robot) : 3 s apres une interaction ou 15 s a l'ecran, pas de robot, seulement si le pixel est consenti */
+  if(!navigator.webdriver){
+    var vis=0,act=false,mv=0,T=['scroll','click','touchstart','keydown','mousemove'],O={passive:true,capture:true};
+    var mark=function(e){
+      if(e.type==='mousemove'&&++mv<5)return;
+      if(e.type==='scroll'&&(window.scrollY||document.documentElement.scrollTop||0)<100)return;
+      act=true;
+    };
+    var clock=setInterval(function(){
+      if(document.visibilityState!=='visible')return;
+      vis+=500;
+      if(((act&&vis>=3000)||vis>=15000)&&vid&&window.fbq){fbq('trackCustom','VisiteQualifiee',{secondes:Math.round(vis/1000)});stop()}
+      else if(vis>=120000)stop();
+    },500);
+    var stop=function(){clearInterval(clock);T.forEach(function(t){removeEventListener(t,mark,O)})};
+    T.forEach(function(t){addEventListener(t,mark,O)});
+  }
+
   var q=new URLSearchParams(location.search),utm={};
   ['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=q.get(k);if(v)utm[k]=v.slice(0,80)});
   var ref='';try{var r=document.referrer&&new URL(document.referrer);if(r&&r.hostname!==location.hostname)ref=r.hostname.replace(/^www\./,'')}catch(e){}
