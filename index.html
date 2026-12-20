@@ -3,595 +3,958 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kaarz — logiciel de gestion pour les indépendants de l'automobile</title>
-<meta name="description" content="Pour les garagistes indépendants, mécaniciens mobiles, poseurs de pare-brise et débosseleurs : devis, ordres de réparation, factures conformes, agenda et stock au même endroit. Essai gratuit 14 jours sans CB, puis 49,99 € HT par mois ou 499 € HT par an (2 mois offerts).">
+<title>Kaarz, logiciel de gestion pour garage automobile indépendant</title>
+<meta name="description" content="Logiciel de gestion de garage : ordres de réparation, devis, factures, agenda des mécaniciens et stock au même endroit. Essai gratuit 14 jours sans carte bancaire, puis 49,99 € HT par mois.">
+<link rel="canonical" href="https://kaarz-landing.vercel.app/">
 <meta name="theme-color" content="#0F1C2E">
-<meta property="og:title" content="Kaarz — le logiciel simple des indépendants de l'automobile">
-<meta property="og:description" content="Plaque, devis, ordre de réparation, facture. Essai gratuit 14 jours sans CB, puis 49,99 € HT par mois ou 499 € HT par an.">
+<meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Kaarz">
+<meta property="og:url" content="https://kaarz-landing.vercel.app/">
+<meta property="og:title" content="Kaarz, le logiciel de gestion des garages indépendants">
+<meta property="og:description" content="Plaque, ordre de réparation, devis, facture, encaissement : tout au même endroit. Essai gratuit 14 jours sans CB.">
+<meta property="og:image" content="https://kaarz-landing.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L'écran des ordres de réparation de Kaarz">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23FFC20E'/%3E%3Cpath d='M9 7v14M9 14l9-7M9 14l9 7' stroke='%230F1C2E' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://kaarz-landing.vercel.app/#org","name":"Kaarz","url":"https://kaarz-landing.vercel.app/","email":"contact@gokaarz.fr","sameAs":["https://www.facebook.com/111910035228277","https://www.instagram.com/gokaarz/"]},
+ {"@type":"SoftwareApplication","name":"Kaarz","applicationCategory":"BusinessApplication","applicationSubCategory":"Logiciel de gestion de garage automobile","operatingSystem":"Navigateur web (ordinateur, tablette, téléphone)","inLanguage":"fr","publisher":{"@id":"https://kaarz-landing.vercel.app/#org"},
+  "description":"Logiciel de gestion pour garages automobiles indépendants : ordres de réparation, devis, factures, agenda et stock.",
+  "offers":[
+   {"@type":"Offer","name":"Mensuel","price":"49.99","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"49.99","priceCurrency":"EUR","unitText":"mois","valueAddedTaxIncluded":false}},
+   {"@type":"Offer","name":"Annuel","price":"499","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"499","priceCurrency":"EUR","unitText":"an","valueAddedTaxIncluded":false}}]}
+]}
+</script>
 <style>
 :root{
-  --ink:#0F1C2E;--ink2:#17283F;--line:#22324A;
+  --ink:#0F1C2E;--ink2:#162740;--line:#26374F;
   --blue:#1B3FD6;--blue-d:#1632AD;--sun:#FFC20E;
-  --paper:#EDF0F4;--card:#fff;--rule:#D8DEE6;--mute:#56657A;--soft:#93A5BD;
-  --mint:#12a150;--coral:#f4623a;
-  --sans:'Inter',system-ui,sans-serif;--disp:'Space Grotesk','Inter',sans-serif;
+  --paper:#EDF0F4;--card:#fff;--rule:#D8DEE6;--mute:#52627A;--soft:#9DAEC5;
+  --mint:#12a150;--coral:#f4623a;--violet:#7048e8;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;--disp:'Space Grotesk','Inter',system-ui,sans-serif;
+  --r-lg:22px;--r-md:14px;--r-sm:10px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-h1,h2,h3,p{margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.d{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;line-height:1.05}
-.h2{font-size:clamp(30px,4vw,48px)}
-.lead{color:var(--mute);max-width:560px}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.d{font-family:var(--disp);font-weight:700;letter-spacing:-.025em;line-height:1.08}
+.h2{font-size:clamp(29px,3.6vw,44px);max-width:20ch}
+.lead{color:var(--mute);font-size:18.5px;max-width:58ch;margin-top:16px}
+.sec{padding:112px 0}
+.sec-head{margin-bottom:56px}
+.dark{background:var(--ink);color:#fff}
+.dark .lead{color:#B9C6D8}
+.grey{background:var(--paper)}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--sun);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{left:8px}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
 
-/* boutons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;text-decoration:none;padding:16px 28px;border-radius:14px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px -10px rgba(27,63,214,.8);transition:background .15s,transform .15s,box-shadow .15s}
-.btn:hover{background:var(--blue-d);transform:translateY(-2px)}
-.btn:active{transform:translateY(0)}
-.btn.sun{background:var(--sun);color:var(--ink);box-shadow:0 10px 24px -10px rgba(255,194,14,.7)}
+/* boutons : un seul style de CTA principal (jaune sur fond sombre, bleu sur fond clair) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:var(--blue);color:#fff;font:600 17px/1.2 var(--sans);text-decoration:none;padding:15px 26px;border-radius:var(--r-md);border:0;cursor:pointer;transition:background .15s,transform .15s;text-align:center}
+.btn:hover{background:var(--blue-d)}
+.btn:active{transform:scale(.98)}
+.btn.sun{background:var(--sun);color:var(--ink)}
 .btn.sun:hover{background:#ffd23d}
-.btn.sm{padding:10px 18px;font-size:15px;border-radius:10px}
-.lnk{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--sun);padding-bottom:2px}
+.btn.sm{min-height:42px;padding:9px 16px;font-size:15px;border-radius:var(--r-sm)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.dark .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.dark .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff;background:rgba(255,255,255,.04)}
+.btn svg{flex:none}
 
-/* plaque */
-.plate{display:inline-flex;align-items:stretch;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;font-family:var(--disp);font-weight:700;color:var(--ink);line-height:1}
-.plate i{display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-style:normal;font-size:11px;width:28px}
-.plate b{padding:7px 13px;font-size:20px;letter-spacing:.08em}
-.plate.sm b{padding:4px 9px;font-size:13px}.plate.sm i{width:20px;font-size:9px}
+/* plaque française : l'élément signature */
+.plate{display:inline-flex;align-items:stretch;border:1.5px solid var(--ink);border-radius:6px;background:#fff;overflow:hidden;font-family:var(--disp);font-weight:700;color:var(--ink);line-height:1;white-space:nowrap;flex:none}
+.plate i{display:flex;align-items:flex-end;justify-content:center;background:var(--blue);color:#fff;font-style:normal;font-size:8px;width:15px;padding-bottom:3px}
+.plate b{padding:5px 8px;font-size:13px;letter-spacing:.06em}
+.plate.lg{border-width:2px;border-radius:8px}.plate.lg i{width:24px;font-size:11px;padding-bottom:6px}.plate.lg b{padding:9px 13px;font-size:22px}
 
-/* barre haute */
-.top{background:var(--sun);text-align:center;font-weight:600;font-size:14.5px;padding:9px 16px}
-header{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-header::before{content:"";position:absolute;inset:auto -10% -40% auto;width:720px;height:720px;border-radius:50%;background:radial-gradient(closest-side,rgba(27,63,214,.55),transparent);pointer-events:none}
-.nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 0}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:-.02em;text-decoration:none}
-.nav-r{display:flex;flex-wrap:wrap;gap:26px;align-items:center}
+.pill{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill.blue{background:#E4E9FB;color:var(--blue)}.pill.sun{background:#FFEDB3;color:#5C4300}.pill.mint{background:#D6F2E2;color:#0B6B35}.pill.grey{background:var(--paper);color:var(--mute)}.pill.coral{background:#FDE3DA;color:#B23A17}
+
+/* barre d'annonce */
+.top{background:var(--sun);color:var(--ink);text-align:center;font-weight:600;font-size:14.5px;padding:9px 16px;line-height:1.45}
+
+/* navigation */
+.nav-w{background:var(--ink);color:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;transition:border-color .2s}
+.nav-w.stuck{border-bottom-color:var(--line)}
+.nav{display:flex;gap:16px;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:-.02em;text-decoration:none}
+.nav-r{display:flex;gap:28px;align-items:center}
 .nav-r a.l{color:#C5D0E0;text-decoration:none;font-size:15.5px}
 .nav-r a.l:hover{color:#fff}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:64px;align-items:center;padding:56px 0 96px;position:relative}
-.hero>div{min-width:0}
-.hero h1{font-size:clamp(40px,5.6vw,70px);margin-bottom:24px}
-.hero p.sub{font-size:20px;color:#C5D0E0;max-width:480px;margin-bottom:34px}
-.cta-row{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
-.fine{margin-top:20px;font-size:15px;color:var(--soft)}
-.proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line);color:#C5D0E0;font-size:15px}
-.proof span{display:flex;align-items:center;gap:8px}
-.proof svg{flex:none}
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero-g{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:104px}
+.hero h1{font-size:clamp(36px,4.3vw,56px);max-width:16ch}
+.hero .sub{font-size:19.5px;color:#C5D0E0;max-width:50ch;margin:24px 0 34px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px;color:#C5D0E0}
+.ticks li{display:flex;align-items:center;gap:8px}
+.ticks svg{flex:none}
 
-/* démo interactive */
-.demo{background:#fff;color:var(--ink);border-radius:24px;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 0 0 7px rgba(255,255,255,.06);transform:rotate(1.2deg);transition:transform .4s}
-.demo:hover{transform:rotate(0)}
+/* fenêtre de l'appli (reconstitution fidèle des écrans) */
+.app{background:#fff;color:var(--ink);border-radius:18px;margin-bottom:56px;box-shadow:0 50px 90px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08),0 0 0 8px rgba(255,255,255,.05);display:grid;grid-template-columns:178px 1fr;font-size:13.5px;position:relative}
+.app-side{background:var(--paper);border-radius:18px 0 0 18px;padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-right:1px solid #E1E6ED}
+.app-g{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.app-g span{width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--sun);display:grid;place-items:center;font:700 12px var(--disp)}
+.app-g b{font-family:var(--disp);font-size:13.5px;display:block;line-height:1.2}
+.app-g small{color:var(--blue);font-size:11px;font-weight:600}
+.app-new{background:var(--blue);color:#fff;border-radius:9px;text-align:center;font-weight:600;padding:8px;margin-bottom:10px;font-size:13px}
+.app-nav{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;color:#3B4A60;font-weight:500}
+.app-nav i{width:16px;height:16px;border-radius:5px;background:#CCD4DF;flex:none}
+.app-nav.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(15,28,46,.08)}
+.app-nav.on i{background:var(--blue)}
+.app-main{padding:20px 22px 150px;min-width:0;background:#F7F8FA;border-radius:0 18px 18px 0}
+.app-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.app-h b{font-family:var(--disp);font-size:21px;letter-spacing:-.02em}
+.seg{display:inline-flex;gap:2px;background:#E7EBF0;border-radius:10px;padding:3px;margin-bottom:14px;font-size:12.5px;flex-wrap:wrap}
+.seg span{padding:5px 10px;border-radius:7px;color:var(--mute);font-weight:500}
+.seg span.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(15,28,46,.08)}
+.seg em{font-style:normal;opacity:.6;margin-left:3px}
+.rows{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:11px 13px;box-shadow:0 0 0 1px #E6EAF0}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:600;font-size:13.5px}
+.row .t small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv{position:absolute;right:-26px;bottom:-56px;width:268px;background:#fff;border-radius:16px;padding:16px 16px 14px;box-shadow:0 30px 60px -20px rgba(15,28,46,.55),0 0 0 1px #E1E6ED;font-size:12.5px}
+.inv-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.inv-h b{font-family:var(--disp);font-size:16px}
+.inv-h small{display:block;color:var(--mute);font-size:11.5px}
+.inv-l{margin:10px 0 6px}
+.inv-l div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #EEF1F5}
+.inv-l span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.inv-t{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 10px}
+.inv-t b{font-family:var(--disp);font-size:20px;font-variant-numeric:tabular-nums}
+.inv-btn{display:block;background:var(--blue);color:#fff;text-align:center;border-radius:9px;padding:8px;font-weight:600}
+.app-bar,.app-mtop{display:none}
+.shot-note{font-size:12.5px;color:var(--soft);text-align:left}
+
+/* entrée du hero : un seul moment animé */
+@media (prefers-reduced-motion:no-preference){
+  .hero .row{animation:rowin .5s cubic-bezier(.2,.7,.2,1) both}
+  .hero .row:nth-child(2){animation-delay:.12s}.hero .row:nth-child(3){animation-delay:.24s}.hero .row:nth-child(4){animation-delay:.36s}
+  .hero .inv{animation:invin .7s .6s cubic-bezier(.2,.8,.3,1) both}
+}
+@keyframes rowin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes invin{from{opacity:0;transform:translateY(24px) rotate(2deg)}to{opacity:1;transform:rotate(-1.5deg)}}
+.hero .inv{transform:rotate(-1.5deg)}
+
+/* preuves vérifiables */
+.facts{background:var(--paper);border-bottom:1px solid var(--rule)}
+.facts-g{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:40px 0}
+.facts-g>div{padding:4px 28px}
+.facts-g>div:first-child{padding-left:0}
+.facts-g>div+div{border-left:1px solid #C9D2DD}
+.facts h3{font-family:var(--disp);font-size:18px;letter-spacing:-.01em;line-height:1.3;margin-bottom:6px}
+.facts p{color:var(--mute);font-size:15px;line-height:1.55}
+.founder{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;padding:44px 0 52px;border-top:1px solid #C9D2DD}
+.founder .ini{width:64px;height:64px;border-radius:18px;background:var(--ink);color:var(--sun);display:grid;place-items:center;font:700 24px var(--disp)}
+.founder blockquote{margin:0;font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:62ch;font-family:var(--disp);font-weight:500;letter-spacing:-.01em}
+.founder cite{display:block;margin-top:14px;font-style:normal;color:var(--mute);font-size:15px;font-family:var(--sans)}
+
+/* problèmes */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule)}
+.pains li{padding:32px 32px 36px 0;border-bottom:1px solid var(--rule)}
+.pains li:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--rule)}
+.pains h3{font-family:var(--disp);font-size:21px;letter-spacing:-.015em;line-height:1.25;margin-bottom:10px}
+.pains p{color:var(--mute);font-size:16px}
+.pains .ic{width:40px;height:40px;border-radius:12px;background:#FDE9E2;color:#C2421B;display:grid;place-items:center;margin-bottom:18px}
+
+/* parcours d'une voiture */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative;counter-reset:f}
+.flow::before{content:"";position:absolute;left:4%;right:4%;top:26px;height:2px;background:repeating-linear-gradient(90deg,var(--sun) 0 10px,transparent 10px 18px);opacity:.7}
+.flow li{position:relative;counter-increment:f}
+.flow .n{width:54px;height:54px;border-radius:16px;background:var(--sun);color:var(--ink);display:grid;place-items:center;font:700 20px var(--disp);margin-bottom:22px;position:relative}
+.flow h3{font-family:var(--disp);font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+.flow p{color:#B9C6D8;font-size:15.5px}
+.flow .ui{margin-top:16px;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:#DCE4F0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:50px}
+.flow .ui .plate{border-color:#fff}
+.flow .ui .ok{color:#7BE0A6;font-weight:600}
+
+/* fonctionnalités */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:72px;align-items:center;padding:56px 0}
+.feat+.feat{border-top:1px solid #D3DAE3}
+.feat.rev .ft{order:2}
+.feat h3{font-family:var(--disp);font-size:clamp(25px,2.6vw,32px);letter-spacing:-.02em;line-height:1.15;margin-bottom:14px}
+.feat .ft>p{color:var(--mute);font-size:17.5px;max-width:48ch}
+.feat ul.chk{margin-top:20px;display:grid;gap:10px;font-size:16px}
+.chk li{display:flex;gap:12px}
+.chk li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:6px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.solves{margin-top:22px;font-size:15px;color:var(--mute);border-left:3px solid var(--coral);padding:2px 0 2px 14px;max-width:48ch}
+.solves b{color:var(--ink)}
+.scr{background:#fff;border-radius:18px;padding:20px;box-shadow:0 30px 60px -34px rgba(15,28,46,.45),0 0 0 1px #DDE3EA;font-size:13.5px}
+.scr-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.scr-h b{font-family:var(--disp);font-size:18px;letter-spacing:-.01em}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.kpi{border-radius:12px;padding:10px 11px;background:var(--paper)}
+.kpi small{display:block;color:var(--mute);font-size:11.5px;line-height:1.3}
+.kpi b{display:block;font-family:var(--disp);font-size:19px;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi.m{background:#E3F5EB}.kpi.s{background:#FFF3CC}.kpi.v{background:#ECE7FC}.kpi.b{background:#E4E9FB}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.box{border-radius:12px;box-shadow:0 0 0 1px #E6EAF0;padding:12px}
+.box>b{display:block;font-family:var(--disp);font-size:14px;margin-bottom:8px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #EEF1F5;font-size:12.5px}
+.li small{color:var(--mute)}
+.week{display:grid;grid-template-columns:46px repeat(3,1fr);font-size:12.5px}
+.week .hd{font-weight:600;color:var(--mute);padding:6px 8px;border-bottom:1px solid #E3E8EE;display:flex;align-items:center;gap:6px}
+.week .hd i{width:8px;height:8px;border-radius:50%}
+.week .hr{color:var(--mute);padding:8px 4px;border-top:1px solid #EEF1F5;font-size:11.5px}
+.week .c{border-top:1px solid #EEF1F5;border-left:1px solid #EEF1F5;padding:4px;min-height:52px}
+.ev{border-radius:8px;padding:6px 8px;font-size:12px;font-weight:600;line-height:1.3}
+.ev small{display:block;font-weight:500;opacity:.85}
+.ev.a{background:#E4E9FB;color:#1632AD}.ev.b{background:#D6F2E2;color:#0B6B35}.ev.c{background:#FFEDB3;color:#5C4300}
+.doc-l div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #EEF1F5}
+.doc-l span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+.doc-t{display:grid;grid-template-columns:1fr auto;gap:2px 16px;margin:12px 0;font-size:13px}
+.doc-t span{color:var(--mute)}.doc-t b{text-align:right;font-variant-numeric:tabular-nums}
+.doc-t .big{font-family:var(--disp);font-size:20px;color:var(--ink)}
+.doc-a{display:flex;gap:8px;flex-wrap:wrap}
+.doc-a span{border-radius:9px;padding:7px 11px;font-weight:600;font-size:12.5px;box-shadow:inset 0 0 0 1px #CFD7E2}
+.doc-a span.p{background:var(--blue);color:#fff;box-shadow:none}
+.legal{margin-top:10px;color:var(--mute);font-size:10.5px;line-height:1.45}
+.vf{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:13px;margin:14px 0}
+.vf span{color:var(--mute)}
+.hist .li b{font-weight:600}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid #D3DAE3}
+.minis li{padding:28px 28px 8px 0}
+.minis li:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid #D3DAE3}
+.minis h3{font-family:var(--disp);font-size:19px;letter-spacing:-.01em;margin-bottom:6px;line-height:1.3}
+.minis p{color:var(--mute);font-size:15.5px}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.steps li{background:var(--paper);border-radius:var(--r-lg);padding:30px 28px 32px}
+.steps .n{font:700 15px var(--disp);color:var(--blue);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--blue);margin-bottom:20px}
+.steps h3{font-family:var(--disp);font-size:22px;letter-spacing:-.015em;margin-bottom:8px}
+.steps p{color:var(--mute);font-size:16px}
+.after-steps{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:40px}
+.after-steps p{color:var(--mute);font-size:15px}
+
+/* avant / après */
+.vs{border-radius:var(--r-lg);overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--rule)}
+.vs-r{display:grid;grid-template-columns:.7fr 1fr 1fr;border-top:1px solid var(--rule)}
+.vs-r:first-child{border-top:0}
+.vs-r>*{padding:18px 24px}
+.vs-r>:nth-child(2){color:var(--mute);background:#FAFBFC}
+.vs-r>:nth-child(3){font-weight:500}
+.vs-h>*{font-family:var(--disp);font-weight:700;font-size:17px;padding-top:20px;padding-bottom:20px}
+.vs-h>:nth-child(2){color:var(--mute)}
+.vs-h>:nth-child(3){background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px}
+.vs-r>:nth-child(3){border-left:3px solid var(--sun)}
+.vs-r .k{font-weight:600}
+
+/* démo */
+.demo-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
+.video{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 40px 80px -36px rgba(0,0,0,.8)}
+.video video{width:100%;height:100%;object-fit:cover}
+.demo{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:24px;box-shadow:0 40px 80px -36px rgba(0,0,0,.8)}
 .demo-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
-.tag{font-size:12.5px;font-weight:600;background:#FFF3CC;color:#6B4E00;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.finder{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.finder input{flex:1 1 150px;min-width:0;font:700 20px var(--disp);letter-spacing:.08em;text-transform:uppercase;padding:11px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
-.finder input:focus{outline:3px solid var(--sun);outline-offset:2px}
+.finder{display:flex;gap:10px;align-items:center}
+.finder label{display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:10px;overflow:hidden;flex:1;min-width:0}
+.finder label i{display:flex;align-items:flex-end;justify-content:center;background:var(--blue);color:#fff;font-style:normal;font:700 11px var(--disp);width:26px;padding-bottom:7px;flex:none}
+.finder input{flex:1;min-width:0;width:100%;font:700 22px var(--disp);letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;border:0;background:#fff;color:var(--ink)}
+.finder input:focus{outline:none}
+.finder label:focus-within{outline:3px solid var(--sun);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-.chip{font:600 13px var(--sans);background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink);transition:background .15s,border-color .15s}
+.chip{font:600 14px var(--sans);background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;color:var(--ink)}
 .chip:hover{border-color:var(--blue)}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.veh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper);border-radius:14px;padding:13px 16px;margin-bottom:6px;min-height:60px;align-items:center}
+.veh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper);border-radius:14px;padding:13px 16px;margin-bottom:6px;min-height:62px;align-items:center}
 .veh b{font-family:var(--disp);font-size:17px}
 .veh small{display:block;color:var(--mute);font-size:13.5px}
 .lines{font-size:15px;min-height:132px}
-.ln{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #E3E8EE;opacity:0;transform:translateY(6px);animation:in .4s forwards}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #E3E8EE;opacity:0;transform:translateY(6px);animation:rowin .4s forwards}
 .ln span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
-.tot{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 0 18px}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 0 4px}
 .tot small{color:var(--mute);display:block;font-size:13.5px}
-.tot .n{font-family:var(--disp);font-weight:700;font-size:34px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
-.gen{display:block;width:100%;background:var(--blue);color:#fff;text-align:center;font-weight:600;padding:14px;border-radius:12px;border:0;font:600 16px var(--sans);cursor:default}
-.hint{margin-top:12px;font-size:13.5px;color:var(--mute);text-align:center}
-@keyframes in{to{opacity:1;transform:none}}
+.tot .n{font-family:var(--disp);font-weight:700;font-size:32px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.hint{margin-top:14px;font-size:13.5px;color:var(--mute)}
+.demo-cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.demo-cta p{color:#B9C6D8;font-size:15px}
 
-/* bande problème */
-.pain{background:var(--ink);color:#fff;border-top:1px solid var(--line)}
-.pain .wrap{padding-top:72px;padding-bottom:80px}
-.pain h2{font-size:clamp(26px,3.2vw,38px);max-width:620px;margin-bottom:40px}
-.cols3{display:grid;grid-template-columns:repeat(3,1fr)}
-.cols3>div{padding:0 32px}
-.cols3>div:first-child{padding-left:0}
-.cols3>div+div{border-left:1px solid #2A3A52}
-.cols3 h3{font-family:var(--disp);font-size:22px;letter-spacing:-.01em;margin-bottom:10px}
-.cols3 p{color:#B3C0D3}
-.cols3 .big{display:block;font-family:var(--disp);font-weight:700;font-size:15px;color:var(--sun);margin-bottom:14px}
-
-/* pour qui */
-.who-s{padding:104px 0 24px}
-.who{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #C9D2DD;margin-top:40px}
-.who>div{padding:28px 24px 8px 0}
-.who>div+div{padding-left:24px;border-left:1px solid #C9D2DD}
-.who h3{font-family:var(--disp);font-size:21px;margin-bottom:8px;letter-spacing:-.01em}
-.who p{color:var(--mute);font-size:16px}
-
-/* showcase à onglets */
-.show-s{padding:88px 0 96px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 22px}
-.tab{font:600 15.5px var(--sans);background:transparent;border:1.5px solid #B8C3D1;color:var(--ink);padding:10px 20px;border-radius:999px;cursor:pointer;transition:all .15s}
-.tab:hover{border-color:var(--blue)}
-.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.stage{background:var(--ink);border-radius:28px;padding:34px;display:grid;grid-template-columns:.8fr 1.4fr;gap:44px;align-items:center;box-shadow:0 36px 70px -34px rgba(15,28,46,.7);color:#fff;min-height:470px}
-.stage h3{font-family:var(--disp);font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1.1;margin-bottom:14px}
-.stage p{color:#C5D0E0}
-.stage ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-size:15.5px;color:#DCE4FF}
-.stage li{display:flex;gap:10px}
-.stage li::before{content:"✓";color:var(--sun);font-weight:700}
-.panel{display:none}
-.panel.on{display:grid;grid-template-columns:.8fr 1.4fr;gap:44px;align-items:center;grid-column:1/-1;animation:fade .35s}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.scr{background:#fff;color:var(--ink);border-radius:18px;padding:18px;font-size:14.5px;box-shadow:0 0 0 6px rgba(255,255,255,.06)}
-.scr-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
-.scr-h b{font-family:var(--disp);font-size:18px}
-.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.col{background:#E3E8EE;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
-.col>b{font-family:var(--disp);font-size:14px;display:flex;justify-content:space-between}
-.col>b em{font-style:normal;color:var(--mute);font-weight:600}
-.k{background:#fff;border-radius:10px;padding:10px;border-left:4px solid transparent}
-.k.c1{border-color:var(--coral)}.k.c2{border-color:var(--blue)}.k.c3{border-color:var(--mint)}
-.k div{font-weight:600;margin-top:6px;font-size:13.5px}
-.k small{color:var(--mute);font-size:12.5px}
-.week{display:grid;grid-template-columns:54px repeat(3,1fr);gap:0;font-size:13px}
-.week .hd{font-weight:600;color:var(--mute);padding:6px 8px;border-bottom:1px solid #E3E8EE}
-.week .hr{color:var(--mute);padding:8px 6px;border-top:1px solid #EEF1F5;font-size:12px}
-.week .cell{border-top:1px solid #EEF1F5;border-left:1px solid #EEF1F5;padding:4px;min-height:48px}
-.ev{border-radius:8px;padding:6px 8px;font-size:12.5px;font-weight:600;line-height:1.3}
-.ev small{display:block;font-weight:500;opacity:.85}
-.ev.a{background:#DCE4FF;color:#1632AD}.ev.b{background:#D4F3E1;color:#0c6b36}.ev.c{background:#FFF3CC;color:#6B4E00}
-.inv-t{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.inv-t .tag{align-self:flex-start}
-.inv-t small{display:block;color:var(--mute);font-size:12px}
-.inv-l{border-top:1px solid #E3E8EE}
-.inv-l div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #EEF1F5}
-.inv-tt{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0}
-.inv-tt b{font-family:var(--disp);font-size:24px}
-.rib{background:var(--paper);border-radius:10px;padding:10px 12px;font-size:12.5px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
-.rib span{color:var(--mute)}
-.stage .legal,.legal{margin-top:8px;color:var(--mute);font-size:11px;color:var(--mute);line-height:1.45}
-.stk{display:grid;gap:10px}
-.sr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
-.bar{grid-column:1/-1;height:8px;border-radius:99px;background:#E3E8EE;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--mint)}
-.bar i.lo{background:var(--coral)}
-
-/* mobile */
-.mob-s{background:#fff;padding:96px 0}
-.mob{display:grid;grid-template-columns:1fr .85fr;gap:72px;align-items:center}
-.phone{width:100%;max-width:300px;margin:0 auto;background:var(--ink);border-radius:42px;padding:11px;box-shadow:0 40px 70px -30px rgba(15,28,46,.65);transform:rotate(-2.5deg)}
-.phone-in{background:var(--paper);border-radius:32px;overflow:hidden;position:relative;height:520px;display:flex;flex-direction:column}
-.p-top{background:var(--ink);color:#fff;padding:14px 16px 12px;font-family:var(--disp);font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center}
-.p-top span{width:30px;height:30px;border-radius:9px;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:20px;line-height:1}
-.p-body{padding:14px;display:grid;gap:10px;flex:1;align-content:start}
-.p-k{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.p-c{background:#fff;border-radius:14px;padding:12px;font-size:12.5px;color:var(--mute)}
-.p-c b{display:block;font-family:var(--disp);font-size:22px;color:var(--ink);line-height:1.1;margin-top:2px}
-.p-c.g{background:linear-gradient(135deg,var(--blue),#4a68ee);color:#DCE4FF}.p-c.g b{color:#fff}
-.p-r{background:#fff;border-radius:14px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
-.p-r b{font-weight:600;display:block;font-size:13.5px}
-.p-r small{color:var(--mute)}
-.p-bar{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--rule);padding:8px 4px 12px;text-align:center;font-size:10.5px;color:var(--mute);font-weight:600}
-.p-bar span{display:grid;gap:3px;justify-items:center}
-.p-bar i{width:20px;height:20px;border-radius:7px;background:#E3E8EE}
-.p-bar .on{color:var(--blue)}.p-bar .on i{background:var(--blue)}
-.mob ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
-.mob li{display:flex;gap:14px}
-.mob li b{display:block;font-family:var(--disp);font-size:19px;letter-spacing:-.01em}
-.mob li span{color:var(--mute);font-size:16px}
-.mob li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--sun);margin-top:9px}
-
-/* bientôt */
-.soon{background:var(--ink);color:#fff;padding:96px 0}
-.soon .row{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
-.soon .pill{display:inline-block;margin-bottom:18px;padding:6px 14px;border-radius:999px;background:var(--sun);color:var(--ink);font-size:14px;font-weight:600}
-.soon p{font-size:19px;color:#C5D0E0;max-width:500px;margin-top:18px}
-.sms{max-width:340px;margin:0 auto;background:var(--ink2);border:1px solid #2A3A52;border-radius:28px;padding:22px;display:grid;gap:10px}
-.sms .t{text-align:center;font-size:13px;color:var(--soft)}
-.sms .m{background:var(--blue);border-radius:18px 18px 18px 4px;padding:13px 15px;font-size:15.5px}
-.sms .r{background:#2A3A52;border-radius:18px 18px 4px 18px;padding:11px 15px;font-size:15.5px;justify-self:end}
-
-/* fondateur */
-.fnd{padding:104px 0}
-.fnd .in{max-width:820px;margin:0 auto;border-left:4px solid var(--sun);padding-left:32px}
-.fnd p{font-size:20px;margin-bottom:16px}
-.fnd .sig{font-weight:600;font-size:16px;margin:0}
-
-/* tarif */
-.price-s{background:#fff;padding:96px 0}
-.price-box{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.price{background:var(--ink);color:#fff;border-radius:28px;padding:40px;box-shadow:0 36px 70px -34px rgba(15,28,46,.7);position:relative;overflow:hidden}
-.price::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,194,14,.35),transparent)}
-.price .n{font-family:var(--disp);font-weight:700;font-size:72px;line-height:1;letter-spacing:-.035em}
-.price .n small{white-space:nowrap;font-size:20px;font-weight:500;color:var(--soft);letter-spacing:0}
-.price ul{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:12px}
-.price li{display:flex;gap:12px}
-.price li::before{content:"✓";color:var(--sun);font-weight:700}
-.plans{display:grid;gap:18px}
-.price .plan{font-family:var(--disp);font-weight:600;font-size:18px;color:var(--sun);margin-bottom:8px}
-.price .eq{margin:10px 0 24px;color:var(--soft)}
-.price.best{border:2px solid var(--sun)}
-.price .pill{position:absolute;top:22px;right:22px;z-index:1;padding:6px 14px;border-radius:999px;background:var(--sun);color:var(--ink);font-size:14px;font-weight:600}
-.plans-note{color:var(--mute);font-size:15px;text-align:center}
-.nocb{display:inline-block;background:var(--ink);color:var(--sun);border-radius:6px;padding:1px 8px;font-weight:700}
-.hero .fine .nocb{background:var(--sun);color:var(--ink);margin-right:6px}
-.reass{display:grid;gap:22px}
-.reass b{font-family:var(--disp);font-size:20px;letter-spacing:-.01em}
-.reass p{color:var(--mute);margin-top:4px}
+/* tarifs */
+.price-g{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px}
+.plan{border-radius:var(--r-lg);padding:34px 32px;background:#fff;box-shadow:0 0 0 1px var(--rule);display:flex;flex-direction:column;position:relative}
+.plan.best{background:var(--ink);color:#fff;box-shadow:0 30px 60px -30px rgba(15,28,46,.6)}
+.plan .name{font-family:var(--disp);font-weight:700;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.plan .amt{font-family:var(--disp);font-weight:700;font-size:56px;letter-spacing:-.035em;line-height:1;margin-top:18px}
+.plan .amt small{font-size:18px;font-weight:500;letter-spacing:0;color:var(--mute)}
+.plan.best .amt small,.plan.best .eq{color:var(--soft)}
+.plan .eq{color:var(--mute);font-size:15px;margin:10px 0 26px}
+.plan .btn{margin-top:auto}
+.plan .terms{font-size:14px;color:var(--mute);margin-top:14px;text-align:center}
+.plan.best .terms{color:var(--soft)}
+.incl{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;margin-top:56px;max-width:1000px}
+.incl h3{font-family:var(--disp);font-size:20px;margin-bottom:16px}
+.incl .chk{display:grid;gap:10px;font-size:16px}
+.know{display:grid;gap:12px;font-size:15.5px;color:var(--mute)}
+.know li{padding-left:16px;position:relative}
+.know li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--sun)}
+.know a{color:var(--blue);font-weight:600}
 
 /* faq */
-.faq-s{padding:96px 0}
+.faq>*{max-width:820px}
 details.q{border-top:1px solid #C9D2DD}
 details.q:last-of-type{border-bottom:1px solid #C9D2DD}
-details.q summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+details.q summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-family:var(--disp);font-weight:700;font-size:19.5px;letter-spacing:-.01em;line-height:1.35}
 details.q summary::-webkit-details-marker{display:none}
-details.q summary::after{content:"+";font-size:28px;font-weight:500;color:var(--blue);line-height:1;transition:transform .2s}
+details.q summary::after{content:"+";flex:none;font-size:28px;font-weight:500;color:var(--blue);line-height:1;transition:transform .2s}
 details.q[open] summary::after{transform:rotate(45deg)}
-details.q p{margin:0 0 22px;color:var(--mute);max-width:640px}
+details.q .a{margin:0 0 24px;color:var(--mute);max-width:66ch}
+details.q .a p+p{margin-top:10px}
+details.q a{color:var(--blue);font-weight:600}
 
 /* cta final */
-.final{background:var(--blue);color:#fff;text-align:center;padding:104px 0;position:relative;overflow:hidden}
-.final::before,.final::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.final::before{width:420px;height:420px;left:-120px;bottom:-200px;background:rgba(255,255,255,.07)}
-.final::after{width:300px;height:300px;right:-80px;top:-140px;background:rgba(255,194,14,.18)}
-.final .wrap{position:relative;max-width:760px}
-.final h2{font-size:clamp(32px,4.8vw,54px);margin-bottom:16px}
-.final p{font-size:19px;color:#DCE4FF;margin-bottom:34px}
+.final{background:var(--blue);color:#fff;padding:112px 0}
 
-footer{background:#0A1320;color:var(--soft);font-size:14px;padding:28px 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
-footer a{text-decoration:none}footer a:hover{color:#fff}
+.final h2{font-size:clamp(34px,5vw,58px);max-width:16ch}
+.final p{font-size:19.5px;color:#DCE4FF;margin:20px 0 36px;max-width:48ch}
+.final .ticks{color:#DCE4FF}
+.final .ticks li::before{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' stroke='%23FFC20E' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 
-/* apparition discrète des sections */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.rv.in{opacity:1;transform:none}
+/* pied de page */
+footer{background:#0A1320;color:var(--soft);font-size:15px;padding:64px 0 36px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+.foot h3{font-family:var(--disp);font-size:15px;color:#fff;margin-bottom:14px;font-weight:600}
+.foot ul{display:grid;gap:9px}
+.foot a{text-decoration:none}.foot a:hover,.foot .linkbtn:hover{color:#fff}
+.foot p{max-width:34ch;margin-top:14px}
+.foot-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:48px;padding-top:24px;border-top:1px solid #1E2C40;font-size:14px}
+.linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
 
-@media (max-width:960px){
-  .hero{grid-template-columns:1fr;gap:48px;padding:36px 0 72px}
-  .demo{transform:none}
-  .cols3{grid-template-columns:1fr}
-  .cols3>div,.cols3>div:first-child{padding:24px 0;border-left:0}
-  .cols3>div+div{border-top:1px solid #2A3A52}
-  .who{grid-template-columns:1fr 1fr}
-  .who>div,.who>div+div{padding:22px 20px 14px 0;border-left:0}
-  .who>div:nth-child(even){padding-left:20px;border-left:1px solid #C9D2DD}
-  .panel.on,.stage{grid-template-columns:1fr;gap:28px}
-  .stage{padding:24px}
-  .mob,.soon .row,.price-box{grid-template-columns:1fr;gap:44px}
+/* barre d'action fixe sur mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(15,28,46,.97);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;gap:12px;align-items:center;transform:translateY(110%);transition:transform .25s;border-top:1px solid var(--line)}
+.sticky.on{transform:none}
+.sticky .btn{flex:1;min-height:48px}
+.sticky small{color:#C5D0E0;font-size:12.5px;line-height:1.3;max-width:13ch}
+
+/* ---------- tablette ---------- */
+@media (max-width:1060px){
+  .hero-g{grid-template-columns:minmax(0,1fr);gap:56px;padding-top:44px;padding-bottom:96px}
+  .hero h1{max-width:18ch}
+  .inv{right:12px}
+  .facts-g{grid-template-columns:1fr 1fr;gap:28px 0}
+  .facts-g>div:nth-child(3){padding-left:0;border-left:0}
+  .facts-g>div+div:nth-child(3){border-left:0;padding-left:0}
+  .flow{grid-template-columns:1fr;gap:0;max-width:560px}
+  .flow::before{left:26px;right:auto;top:20px;bottom:20px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--sun) 0 10px,transparent 10px 18px)}
+  .flow li{display:grid;grid-template-columns:54px 1fr;gap:0 22px;padding-bottom:30px}
+  .flow .n{margin:0;grid-row:span 3}
+  .feat{grid-template-columns:1fr;gap:36px}
+  .feat.rev .ft{order:0}
+  .demo-g{grid-template-columns:1fr;gap:40px}
+  .foot{grid-template-columns:1fr 1fr}
 }
-@media (max-width:620px){
+@media (max-width:860px){
+  .pains,.minis{grid-template-columns:1fr 1fr}
+  .pains li,.pains li:not(:nth-child(3n+1)),.minis li,.minis li:not(:nth-child(3n+1)){padding:28px 24px 28px 0;border-left:0}
+  .pains li:nth-child(even),.minis li:nth-child(even){padding-left:24px;border-left:1px solid var(--rule)}
+  .minis li:nth-child(even){border-left-color:#D3DAE3}
+  .steps{grid-template-columns:1fr}
+  .price-g,.incl{grid-template-columns:1fr}
+  .incl{gap:36px}
+  .nav-r a.l.opt{display:none}
+}
+
+/* ---------- mobile : une vraie mise en page téléphone ---------- */
+@media (max-width:720px){
+  body{font-size:16.5px}
   .wrap{padding:0 20px}
+  .sec{padding:76px 0}
+  .sec-head{margin-bottom:36px}
+  .lead{font-size:17px}
+  .top{font-size:13.5px;padding:8px 14px}
+  .nav{height:60px}
+  .nav-r{gap:14px}
   .nav-r a.l{display:none}
-  .who{grid-template-columns:1fr}
-  .who>div:nth-child(even){padding-left:0;border-left:0}
-  .who>div+div{border-top:1px solid #C9D2DD}
-  .kb{grid-template-columns:1fr}
-  .price{padding:30px 24px}.price .n{font-size:46px}.price .n small{font-size:17px}
-  .price .pill{position:static;display:inline-block;margin-bottom:14px}
-  .price .btn{padding:16px 12px;font-size:16px}
-  .top{font-size:13.5px;line-height:1.7}
-  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}
-  .tab{white-space:nowrap}
+  .nav-r a.l.keep{display:inline;font-size:15px}
+  .hero-g{padding-top:28px;padding-bottom:64px;gap:44px}
+  .hero h1{font-size:clamp(31px,8.6vw,40px)}
+  .hero .sub{font-size:17.5px;margin:18px 0 26px}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .cta-row .btn{width:100%}
+  .ticks{gap:6px 16px;font-size:14.5px}
+  /* l'appli passe en version téléphone, comme dans Kaarz */
+  .app{grid-template-columns:minmax(0,1fr);max-width:360px;margin:0 auto;border-radius:34px;padding:10px;background:var(--ink);box-shadow:0 40px 70px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1)}
+  .app-side{display:none}
+  .app{margin-bottom:0}
+  .app-main{border-radius:26px 26px 0 0;padding:14px 12px 16px}
+  .app-mtop{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+  .app-mtop span.g{width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--sun);display:grid;place-items:center;font:700 12px var(--disp);flex:none}
+  .app-mtop span.s{flex:1;background:#fff;border-radius:10px;box-shadow:0 0 0 1px #DDE3EA;padding:8px 10px;color:#8A97A8;font-size:13px}
+  .app-mtop span.p{width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px;line-height:1;flex:none}
+  .app-h b{font-size:20px}
+  .seg{font-size:12px}.seg span{padding:5px 8px}
+  .row{padding:10px}
+  .row .pill{display:none}
+  .app .row .dot{display:block}
+  .app-bar{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #E1E6ED;padding:8px 2px 10px;text-align:center;font-size:10.5px;color:var(--mute);font-weight:600;border-radius:0 0 26px 26px}
+  .app-bar span{display:grid;gap:3px;justify-items:center}
+  .app-bar i{width:22px;height:20px;border-radius:7px;background:#E3E8EE}
+  .app-bar .on{color:var(--ink)}.app-bar .on i{background:var(--blue)}
+  .inv{position:relative;right:auto;bottom:auto;width:auto;margin:-46px 14px 0;transform:none}
+  .hero .inv{transform:none}
+  .shot-note{text-align:center;margin-top:18px}
+  .facts-g{grid-template-columns:1fr;gap:0;padding:12px 0}
+  .facts-g>div,.facts-g>div:first-child,.facts-g>div+div,.facts-g>div:nth-child(3){padding:18px 0;border-left:0}
+  .facts-g>div+div{border-top:1px solid #C9D2DD}
+  .founder{grid-template-columns:1fr;gap:18px;padding:32px 0 40px}
+  .founder .ini{width:52px;height:52px;font-size:20px;border-radius:14px}
+  .pains,.minis{grid-template-columns:1fr}
+  .pains li,.pains li:nth-child(even),.minis li,.minis li:nth-child(even){padding:24px 0;border-left:0}
+  .pains .ic{margin-bottom:12px}
+  .feat{padding:40px 0;gap:28px}
+  .scr{padding:14px;border-radius:16px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .week{grid-template-columns:38px repeat(3,minmax(0,1fr))}
+  .week .hd{padding:6px 4px;font-size:11.5px}
+  .ev{padding:5px;font-size:11px}
+  .steps li{padding:24px 22px}
+  .after-steps .btn{width:100%}
+  /* avant / après en cartes empilées */
+  .vs{background:transparent;box-shadow:none;display:grid;gap:12px}
+  .vs-h{display:none}
+  .vs-r{grid-template-columns:1fr;border:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--rule)}
+  .vs-r>*{padding:12px 18px}
+  .vs-r .k{padding-top:16px;padding-bottom:4px;font-family:var(--disp);font-size:18px}
+  .vs-r>:nth-child(2)::before{content:"Avant : ";font-weight:600;color:var(--ink)}
+  .vs-r>:nth-child(3){border-left:0;border-top:3px solid var(--sun);background:#FFFBEB}
+  .vs-r>:nth-child(3)::before{content:"Avec Kaarz : ";font-weight:700}
   .demo{padding:18px}
+  .finder input{font-size:20px}
+  .demo-cta .btn{width:100%}
+  .plan{padding:28px 22px}
+  .plan .amt{font-size:46px}
+  details.q summary{font-size:17.5px;padding:18px 0}
+  .final{padding:80px 0 96px}
+  .final .btn{width:100%}
+  .foot{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .foot>div:first-child{grid-column:1/-1}
+  .sticky{display:flex}
+  footer{padding-bottom:110px}
 }
+@media (max-width:380px){
+  .hero h1{font-size:29px}
+  .plate b{font-size:12px;padding:4px 6px}
+  .kpi b{font-size:17px}
+}
+.row .dot{display:none;width:10px;height:10px;border-radius:50%;flex:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .rv{opacity:1;transform:none;transition:none}
   .ln{animation:none;opacity:1;transform:none}
-  .panel.on{animation:none}
-  .demo,.btn{transition:none}
+  .btn,.sticky,details.q summary::after{transition:none}
 }
+
 /* bandeau de consentement */
-.linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline}
-.linkbtn:hover{color:#fff}
 .cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;background:#fff;color:var(--ink);border-radius:16px;padding:18px 20px;box-shadow:0 18px 50px -12px rgba(15,28,46,.45);border:1px solid var(--rule)}
 .cc[hidden]{display:none}
 .cc p{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--mute)}
 .cc p b{color:var(--ink)}
 .cc a{color:var(--blue)}
 .cc .cc-b{display:flex;gap:10px}
-.cc button{flex:1;border-radius:10px;padding:11px 14px;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid var(--ink)}
+.cc button{flex:1;border-radius:10px;padding:12px 14px;min-height:46px;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid var(--ink)}
 .cc .no{background:#fff;color:var(--ink)}
 .cc .yes{background:var(--ink);color:#fff}
 .cc button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 </style>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
-<div class="top"><span>Essai gratuit 14 jours</span> · <strong class="nocb">Sans CB</strong> · <span>49,99&nbsp;€&nbsp;HT/mois ou 499&nbsp;€&nbsp;HT/an, 2&nbsp;mois offerts</span></div>
+<p class="top">Essai gratuit 14 jours, sans carte bancaire. Ensuite 49,99&nbsp;€&nbsp;HT/mois, ou 499&nbsp;€&nbsp;HT/an avec 2&nbsp;mois offerts.</p>
 
-<header>
+<div class="nav-w" id="navw">
   <div class="wrap">
     <nav class="nav" aria-label="Navigation principale">
-      <a class="brand" href="#" aria-label="Kaarz, accueil">
+      <a class="brand" href="#" aria-label="Kaarz, retour en haut">
         <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#FFC20E"/><path d="M9 7v14M9 14l9-7M9 14l9 7" stroke="#0F1C2E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Kaarz
       </a>
       <div class="nav-r">
-        <a class="l" href="#comment">Fonctionnalités</a>
-        <a class="l" href="#tarif">Tarif</a>
+        <a class="l opt" href="#fonctionnalites">Fonctionnalités</a>
+        <a class="l opt" href="#demo">Démo</a>
+        <a class="l" href="#tarif" data-track="nav:tarif" data-ev="pricing">Tarifs</a>
         <a class="l" href="#faq">Questions</a>
-        <a class="l" href="https://kaarz-black.vercel.app/login" data-track="login:nav">Connexion</a>
-        <a class="btn sm" href="https://kaarz-black.vercel.app/signup" data-track="cta:nav">Essai gratuit</a>
+        <a class="l keep" href="https://kaarz-black.vercel.app/login" data-track="login:nav">Connexion</a>
+        <a class="btn sm" href="https://kaarz-black.vercel.app/signup" data-track="cta:nav" data-ev="primary">Essai gratuit</a>
       </div>
     </nav>
-
-    <div class="hero">
-      <div>
-        <h1 class="d">Du devis à la facture, sans repasser par le papier.</h1>
-        <p class="sub">Le logiciel simple des indépendants de l'automobile : garagistes, mécaniciens mobiles, poseurs de pare-brise, débosseleurs. Retrouvez le véhicule par sa plaque, faites le devis, facturez le jour même.</p>
-        <div class="cta-row">
-          <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:hero">Essayer gratuitement 14 jours</a>
-          <a class="lnk" href="#comment">Voir les écrans</a>
-        </div>
-        <p class="fine"><strong class="nocb">Sans CB</strong> Puis 49,99 € HT par mois, ou 499 € HT par an (2 mois offerts). Rien à installer.</p>
-        <div class="proof">
-          <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#FFC20E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Factures avec les mentions légales</span>
-          <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#FFC20E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>IBAN et RIB en pied de facture</span>
-          <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#FFC20E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Utilisable sur téléphone</span>
-        </div>
-      </div>
-
-      <div class="demo" id="demo" aria-label="Démonstration interactive du devis">
-        <div class="demo-h"><b class="d" style="font-size:20px">Nouveau devis</b><span class="tag">Démo : essayez</span></div>
-        <div class="finder">
-          <span class="plate" aria-hidden="true"><i>F</i></span>
-          <input id="plateIn" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="9" value="AB-123-CD" aria-label="Plaque d'immatriculation">
-        </div>
-        <div class="chips" role="group" aria-label="Plaques d'exemple">
-          <button class="chip" type="button" data-p="AB-123-CD" aria-pressed="true">Clio IV</button>
-          <button class="chip" type="button" data-p="GH-482-JK" aria-pressed="false">Peugeot 208</button>
-          <button class="chip" type="button" data-p="MN-905-PQ" aria-pressed="false">Citroën C3</button>
-        </div>
-        <div class="veh" id="veh" aria-live="polite"></div>
-        <div class="lines" id="lines"></div>
-        <div class="tot"><div><small id="ht">Total HT</small><small id="tvaL">TVA 20 %</small></div><div style="text-align:right"><small>Total TTC</small><span class="n" id="ttc">0,00 €</span></div></div>
-        <button class="gen" type="button" tabindex="-1">Générer le devis</button>
-        <p class="hint">Données d'exemple. Dans l'app, ce sont vos clients et vos prestations.</p>
-      </div>
-    </div>
   </div>
-</header>
+</div>
 
-<section class="pain">
-  <div class="wrap">
-    <h2 class="d rv">Ce qui vous coûte du temps, et des clients</h2>
-    <div class="cols3 rv">
-      <div><span class="big">Le devis</span><h3>Un devis sur un bout de papier</h3><p>Le client répond « je réfléchis » et vous ne le revoyez plus. Le devis reste au fond d'un tiroir.</p></div>
-      <div><span class="big">La facture</span><h3>La facture le soir</h3><p>Vous recopiez tout une fois la journée finie, quand vous n'avez plus d'énergie. Les erreurs arrivent.</p></div>
-      <div><span class="big">Le suivi</span><h3>Le client qui ne revient pas</h3><p>Personne ne lui rappelle son prochain entretien. Il va ailleurs sans que vous le sachiez.</p></div>
-    </div>
-  </div>
-</section>
+<main id="contenu">
 
-<section class="who-s">
-  <div class="wrap">
-    <h2 class="d h2 rv" style="max-width:660px">Pensé pour les indépendants de l'automobile</h2>
-    <div class="who rv">
-      <div><h3>Garagiste indépendant</h3><p>Seul ou à deux à cinq, vous êtes mécanicien, réceptionnaire et comptable. Kaarz fait la paperasse, et vous démarrez proprement dès le premier client.</p></div>
-      <div><h3>Mécanicien mobile</h3><p>Pas d'atelier fixe : clients, devis, OR et factures dans votre poche, sur le téléphone.</p></div>
-      <div><h3>Pare-brise, débosselage</h3><p>Vous vous déplacez chez le client ou sur son lieu de travail. Chaque OR garde le lieu d'intervention.</p></div>
-      <div><h3>Petite équipe</h3><p>Un planning par mécanicien, et les mêmes ordres de réparation pour tout le monde.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="show-s" id="comment">
-  <div class="wrap">
-    <h2 class="d h2 rv">Toute votre activité sur quatre écrans</h2>
-    <p class="lead rv" style="margin-top:12px">Chaque étape reprend ce que vous avez déjà saisi. Vous ne ressaisissez rien.</p>
-
-    <div class="tabs" role="tablist" aria-label="Écrans de Kaarz">
-      <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1" data-t="p1">Ordres de réparation</button>
-      <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" data-t="p2">Agenda</button>
-      <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" data-t="p3">Facture</button>
-      <button class="tab" role="tab" id="t4" aria-selected="false" aria-controls="p4" data-t="p4">Stock</button>
-    </div>
-
-    <div class="stage">
-      <div class="panel on" id="p1" role="tabpanel" aria-labelledby="t1">
-        <div>
-          <h3>Vos OR en cours, d'un coup d'œil</h3>
-          <p>Un ordre de réparation (OR) par intervention, rattaché au véhicule et au client. Faites-le avancer d'une colonne à l'autre.</p>
-          <ul><li>Un rendez-vous devient un OR en un clic</li><li>À l'atelier ou chez le client : le lieu est noté</li><li>Historique complet sur chaque véhicule</li></ul>
-        </div>
-        <div class="scr">
-          <div class="scr-h"><b>Ordres de réparation</b><span class="tag">Exemple</span></div>
-          <div class="kb">
-            <div class="col"><b>À faire <em>2</em></b>
-              <div class="k c1"><span class="plate sm"><i>F</i><b>GH-482-JK</b></span><div>Peugeot 208</div><small>Vidange et filtre à air</small></div>
-              <div class="k c1"><span class="plate sm"><i>F</i><b>MN-905-PQ</b></span><div>Citroën C3</div><small>Débosselage grêle · Colmar</small></div></div>
-            <div class="col"><b>En cours <em>2</em></b>
-              <div class="k c2"><span class="plate sm"><i>F</i><b>AB-123-CD</b></span><div>Renault Clio IV</div><small>Plaquettes avant</small></div>
-              <div class="k c2"><span class="plate sm"><i>F</i><b>RS-271-TU</b></span><div>Toyota Yaris</div><small>Distribution, pompe à eau</small></div></div>
-            <div class="col"><b>Terminé <em>2</em></b>
-              <div class="k c3"><span class="plate sm"><i>F</i><b>BC-518-DE</b></span><div>Dacia Sandero</div><small>Pare-brise · chez le client</small></div>
-              <div class="k c3"><span class="plate sm"><i>F</i><b>JK-346-LM</b></span><div>Peugeot 3008</div><small>Révision 60 000 km</small></div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
-        <div>
-          <h3>Un planning par mécanicien</h3>
-          <p>Ajoutez un mécanicien : une nouvelle ligne de planning apparaît. Posez les rendez-vous, voyez qui est libre.</p>
-          <ul><li>Depuis un rendez-vous : « Créer l'OR », sans ressaisie</li><li>Vue semaine et vue liste, adaptée au téléphone</li><li>Rendez-vous liés au client et au véhicule</li><li>Lieu d'intervention sur chaque rendez-vous</li></ul>
-        </div>
-        <div class="scr">
-          <div class="scr-h"><b>Semaine du 14 décembre</b><span class="tag">Exemple</span></div>
-          <div class="week">
-            <div></div><div class="hd">Lundi · Karim</div><div class="hd">Lundi · Léa</div><div class="hd">Lundi · Tom</div>
-            <div class="hr">8 h</div><div class="cell"><div class="ev a">Vidange 208<small>8 h – 9 h 30</small></div></div><div class="cell"></div><div class="cell"><div class="ev c">Diagnostic C3<small>8 h – 10 h</small></div></div>
-            <div class="hr">10 h</div><div class="cell"></div><div class="cell"><div class="ev b">Révision 3008<small>10 h – 13 h</small></div></div><div class="cell"></div>
-            <div class="hr">14 h</div><div class="cell"><div class="ev a">Plaquettes Clio<small>14 h – 15 h 30</small></div></div><div class="cell"></div><div class="cell"><div class="ev b">Distribution Yaris<small>14 h – 17 h</small></div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
-        <div>
-          <h3>Des factures prêtes à envoyer, en règle</h3>
-          <p>Numérotation automatique, mentions légales de l'émetteur et du client, et vos coordonnées bancaires en pied de page.</p>
-          <ul><li>RIB et IBAN affichés en bas de facture</li><li>TVA, conditions de paiement, assurance, médiateur</li><li>Une facture émise est figée, comme la loi le demande</li></ul>
-        </div>
-        <div class="scr">
-          <div class="inv-t"><div><b class="d" style="font-size:20px">Facture n° 2026-0042</b><small>Émise le 18/12/2026 · échéance à réception</small></div><span class="tag" style="background:#D4F3E1;color:#0c6b36">Exemple</span></div>
-          <div class="inv-l">
-            <div><span>Vidange huile + filtre</span><b>95,00 €</b></div>
-            <div><span>Plaquettes de frein avant</span><b>128,00 €</b></div>
-            <div><span>Main-d'œuvre, 1,5 h</span><b>90,00 €</b></div>
-          </div>
-          <div class="inv-tt"><span style="color:var(--mute)">Total TTC</span><b>375,60 €</b></div>
-          <div class="rib"><span>Titulaire</span><b>Garage Exemple</b><span>IBAN</span><b>FR76 •••• •••• •••• •••• •••• 123</b><span>BIC</span><b>••••FRPP</b></div>
-          <p class="legal">Pénalités de retard, indemnité forfaitaire de 40 € pour frais de recouvrement. Escompte pour paiement anticipé : néant. Garage Exemple · SIRET renseigné dans vos informations d'entreprise.</p>
-        </div>
-      </div>
-
-      <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
-        <div>
-          <h3>Vos pièces sous contrôle</h3>
-          <p>Voyez ce qu'il reste en rayon et ce qu'il faut recommander avant de manquer une pièce en pleine réparation.</p>
-          <ul><li>Stock par référence, avec seuil d'alerte</li><li>Pièces rattachées aux devis et factures</li><li>Vos chiffres d'activité au même endroit</li></ul>
-        </div>
-        <div class="scr">
-          <div class="scr-h"><b>Stock</b><span class="tag">Exemple</span></div>
-          <div class="stk">
-            <div class="sr"><span>Filtre à huile universel</span><b>18</b><div class="bar"><i style="width:78%"></i></div></div>
-            <div class="sr"><span>Plaquettes avant 208</span><b>6</b><div class="bar"><i style="width:42%"></i></div></div>
-            <div class="sr"><span>Huile 5W30, bidon 5 L</span><b style="color:var(--coral)">2 · à recommander</b><div class="bar"><i class="lo" style="width:14%"></i></div></div>
-            <div class="sr"><span>Courroie accessoires</span><b>9</b><div class="bar"><i style="width:60%"></i></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="mob-s">
-  <div class="wrap mob">
+<!-- 1. HERO : les textes changent selon l'angle publicitaire (voir ANGLES plus bas) -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-g">
     <div>
-      <h2 class="d h2 rv">Dans la poche, pas seulement au bureau</h2>
-      <p class="lead rv" style="margin-top:14px">Sous un véhicule ou chez un client, vous retrouvez tout sur votre téléphone. Pas d'application à installer : vous ouvrez Kaarz dans le navigateur.</p>
-      <ul class="rv">
-        <li><div><b>Une main suffit</b><span>Barre d'onglets en bas de l'écran, gros boutons, saisie confortable.</span></div></li>
-        <li><div><b>Le devis chez le client</b><span>Créez le devis sur place et montrez-le avant de repartir.</span></div></li>
-        <li><div><b>Chez le client ou à l'atelier</b><span>Les mêmes données, sur ordinateur comme sur téléphone.</span></div></li>
+      <h1 class="d" id="h1" data-angle="h1">Votre garage mérite une gestion aussi performante que votre mécanique.</h1>
+      <p class="sub" data-angle="sub">Kaarz est le logiciel de gestion des garages indépendants. Ordres de réparation, devis, factures, agenda et stock au même endroit : vous tapez la plaque, Kaarz retrouve le véhicule, et la facture part le jour même.</p>
+      <div class="cta-row">
+        <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:hero" data-ev="primary">Essayer gratuitement 14 jours</a>
+        <a class="btn ghost" href="#demo" data-track="cta:hero-demo" data-ev="secondary">Voir Kaarz en action</a>
+      </div>
+      <ul class="ticks">
+        <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#FFC20E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Sans carte bancaire</li>
+        <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#FFC20E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Rien à installer</li>
+        <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#FFC20E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Sur ordinateur et téléphone</li>
       </ul>
     </div>
-    <div class="phone rv" aria-hidden="true">
-      <div class="phone-in">
-        <div class="p-top">Aujourd'hui<span>+</span></div>
-        <div class="p-body">
-          <div class="p-k"><div class="p-c g">À facturer<b>4 120 €</b></div><div class="p-c">En cours<b>3</b></div></div>
-          <div class="p-r"><div><b>Renault Clio IV</b><small>Plaquettes avant · 14 h</small></div><span class="plate sm"><i>F</i><b>AB-123-CD</b></span></div>
-          <div class="p-r"><div><b>Peugeot 208</b><small>Vidange · 16 h</small></div><span class="plate sm"><i>F</i><b>GH-482-JK</b></span></div>
-          <div class="p-r"><div><b>Devis à relancer</b><small>Citroën C3 · 313 € HT</small></div><span class="tag">2 j</span></div>
+
+    <!-- Reconstitution de l'écran « Ordres de réparation » de Kaarz (mêmes libellés, statuts et couleurs que l'appli). Pour mettre une vraie capture : remplacer ce bloc par <img src="/captures/atelier.webp" ...> -->
+    <figure aria-label="L'écran des ordres de réparation de Kaarz, avec une facture prête à envoyer">
+      <div class="app">
+        <div class="app-side" aria-hidden="true">
+          <div class="app-g"><span>GD</span><div><b>Garage Dupont</b><small>Kaarz</small></div></div>
+          <div class="app-new">+ Nouvel OR</div>
+          <div class="app-nav"><i></i>Aujourd'hui</div>
+          <div class="app-nav"><i></i>Agenda</div>
+          <div class="app-nav on"><i></i>Atelier</div>
+          <div class="app-nav"><i></i>Facturation</div>
+          <div class="app-nav"><i></i>Clients</div>
+          <div class="app-nav"><i></i>Véhicules</div>
         </div>
-        <div class="p-bar"><span class="on"><i></i>Accueil</span><span><i></i>Agenda</span><span><i></i>OR</span><span><i></i>Factures</span><span><i></i>Menu</span></div>
+        <div class="app-main">
+          <div class="app-mtop" aria-hidden="true"><span class="g">GD</span><span class="s">Plaque ou client</span><span class="p">+</span></div>
+          <div class="app-h"><b>Ordres de réparation</b></div>
+          <div class="seg"><span class="on">En cours<em>4</em></span><span>En attente<em>1</em></span><span>Prête<em>1</em></span><span>Clôturée</span></div>
+          <div class="rows">
+            <div class="row"><span class="plate"><i>F</i><b>GH-482-LP</b></span><div class="t"><b>Renault Clio IV</b><small>Vidange + filtres · M. Bernard</small></div><span class="pill blue">En cours</span><span class="dot" style="background:var(--blue)"></span></div>
+            <div class="row"><span class="plate"><i>F</i><b>AB-123-CD</b></span><div class="t"><b>Peugeot 308</b><small>Plaquettes avant · Mme Martin</small></div><span class="pill sun">En attente</span><span class="dot" style="background:var(--sun)"></span></div>
+            <div class="row"><span class="plate"><i>F</i><b>EF-456-GH</b></span><div class="t"><b>Citroën C3</b><small>Distribution · M. Leroy</small></div><span class="pill mint">Prête</span><span class="dot" style="background:var(--mint)"></span></div>
+            <div class="row"><span class="plate"><i>F</i><b>RS-271-TU</b></span><div class="t"><b>Toyota Yaris</b><small>Diagnostic voyant moteur · Mme Petit</small></div><span class="pill blue">En cours</span><span class="dot" style="background:var(--blue)"></span></div>
+          </div>
+        </div>
+        <div class="app-bar" aria-hidden="true"><span><i></i>Accueil</span><span><i></i>Agenda</span><span class="on"><i></i>Atelier</span><span><i></i>Facturation</span><span><i></i>Clients</span></div>
+        <div class="inv">
+          <div class="inv-h"><div><b>Facture 2026-0042</b><small>EF-456-GH · Citroën C3</small></div><span class="pill mint">Émise</span></div>
+          <div class="inv-l"><div><span>Kit distribution</span><span>212,40 €</span></div><div><span>Pompe à eau</span><span>68,90 €</span></div><div><span>Main-d'œuvre, 3 h</span><span>180,00 €</span></div></div>
+          <div class="inv-t"><span>Total TTC</span><b>553,56 €</b></div>
+          <span class="inv-btn">Envoyer par e-mail</span>
+        </div>
       </div>
-    </div>
+      <figcaption class="shot-note">Écrans de Kaarz avec des données d'exemple.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="soon">
-  <div class="wrap row">
-    <div>
-      <span class="pill">Bientôt disponible</span>
-      <h2 class="d h2 rv">Les devis oubliés, relancés à votre place</h2>
-      <p>Kaarz relance par SMS les clients qui n'ont pas répondu à leur devis, et rappelle l'entretien à venir. Un devis oublié redevient du chiffre d'affaires.</p>
-    </div>
-    <div class="sms rv" aria-hidden="true">
-      <div class="t">Exemple de relance par SMS</div>
-      <div class="m">Bonjour, votre devis pour la Clio de mars vous attend. Souhaitez-vous fixer un rendez-vous&nbsp;?</div>
-      <div class="r">Oui, jeudi matin&nbsp;!</div>
-    </div>
-  </div>
-</section>
-
-<section class="fnd">
+<!-- 2. RÉASSURANCE : seulement des faits vérifiables -->
+<section class="facts" aria-labelledby="facts-t">
   <div class="wrap">
-    <div class="in rv">
-      <h2 class="d h2" style="margin-bottom:24px">Pourquoi Kaarz</h2>
-      <p>J'ai passé des années en après-vente, comme réceptionnaire et conseiller en concession. J'y ai vu ce qui fait perdre de l'argent : des devis qui traînent, des clients qui ne reviennent pas, des factures refaites à la main.</p>
-      <p>Les indépendants ont les mêmes problèmes, sans les outils des concessions. Kaarz est le logiciel que j'aurais voulu leur mettre entre les mains.</p>
-      <p class="sig">Michel, fondateur de Kaarz</p>
+    <h2 class="sr-only" id="facts-t" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ce que vous pouvez vérifier</h2>
+    <div class="facts-g">
+      <div><h3>Essai complet de 14 jours</h3><p>Toutes les fonctions, sans carte bancaire. Vous décidez ensuite.</p></div>
+      <div><h3>Données hébergées à Paris</h3><p>Chaque garage ne voit que ses propres clients, véhicules et factures.</p></div>
+      <div><h3>Factures avec les mentions légales</h3><p>Numérotées, figées une fois émises, corrigées par un avoir.</p></div>
+      <div><h3>Une entreprise française</h3><p>Kaarz, SIRET 984&nbsp;083&nbsp;584&nbsp;00016. Une question : contact@gokaarz.fr</p></div>
     </div>
+    <div class="founder">
+      <span class="ini" aria-hidden="true">M</span>
+      <blockquote>
+        « J'ai passé des années en après-vente, comme réceptionnaire et conseiller en concession. J'y ai vu ce qui fait perdre de l'argent : des devis qui traînent, des clients qui ne reviennent pas, des factures refaites à la main. Kaarz est l'outil que j'aurais voulu mettre entre les mains des garages indépendants. »
+        <cite>Michel, fondateur de Kaarz</cite>
+      </blockquote>
+    </div>
+    <!-- EMPLACEMENT AVIS CLIENTS : à remplir uniquement avec de vrais témoignages (nom, garage, ville, accord écrit).
+    <ul class="quotes">
+      <li><blockquote>« … »<cite>Prénom Nom, Garage …, Ville</cite></blockquote></li>
+    </ul>
+    -->
   </div>
 </section>
 
-<section class="price-s" id="tarif">
-  <div class="wrap price-box">
-    <div>
-      <h2 class="d h2 rv">Deux formules, au choix</h2>
-      <p class="lead rv" style="margin:14px 0 34px">Vous essayez 14 jours gratuitement, sans carte bancaire, puis vous choisissez votre formule.</p>
-      <div class="reass rv">
-        <div><b>Sans CB pour l'essai</b><p>Aucune carte demandée à l'inscription.</p></div>
-        <div><b>Tout est inclus</b><p>Clients, véhicules et plaque, devis, OR et factures, agenda, stock, statistiques et comptes employés. Les deux formules donnent accès à tout.</p></div>
-        <div><b>Rien sans votre accord</b><p>Après l'essai, c'est vous qui choisissez de continuer.</p></div>
-      </div>
-    </div>
-    <div class="plans rv">
-      <div class="price">
-        <p class="plan">Mensuel</p>
-        <p class="n">49,99 €<small> HT / mois</small></p>
-        <p class="eq">soit 599,88 € HT par an · sans engagement</p>
-        <a class="btn" href="https://kaarz-black.vercel.app/signup" data-track="cta:pricing-mensuel" style="display:flex">Essayer gratuitement 14 jours</a>
-      </div>
-      <div class="price best">
-        <span class="pill">2 mois offerts</span>
-        <p class="plan">Annuel</p>
-        <p class="n">499 €<small> HT / an</small></p>
-        <p class="eq">au lieu de 599,88 € HT, soit 100,88 € d'économie</p>
-        <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:pricing-annuel" style="display:flex">Essayer gratuitement 14 jours</a>
-      </div>
-      <p class="plans-note">Les deux formules démarrent par 14 jours d'essai gratuit, sans CB.</p>
-    </div>
-  </div>
-</section>
-
-<section class="faq-s" id="faq">
-  <div class="wrap" style="max-width:800px">
-    <h2 class="d h2" style="margin-bottom:32px">Questions fréquentes</h2>
-    <details class="q"><summary>Je n'ai jamais utilisé de logiciel. C'est compliqué&nbsp;?</summary><p>Vous créez votre activité, vous ajoutez vos prestations, puis vous faites votre premier devis. Rien d'autre à installer.</p></details>
-    <details class="q"><summary>Je me déplace chez les clients, c'est fait pour moi&nbsp;?</summary><p>Oui. Mécanicien mobile, poseur de pare-brise, débosseleur : pas besoin d'atelier. Vous gérez clients, véhicules, devis, OR et factures depuis votre téléphone, avec le lieu d'intervention noté sur chaque OR.</p></details>
-    <details class="q"><summary>J'ai déjà un autre logiciel.</summary><p>Kaarz fonctionne seul, sans branchement à installer. Vous pouvez commencer avec vos nouveaux clients, puis basculer le reste quand vous voulez.</p></details>
-    <details class="q"><summary>Les factures sont-elles en règle&nbsp;?</summary><p>Elles reprennent les mentions habituelles : vos informations d'entreprise, celles du client, la TVA, les conditions de paiement, et votre IBAN en pied de page. Une facture émise ne peut plus être modifiée. Vérifiez toujours vos mentions avec votre comptable.</p></details>
-    <details class="q"><summary>Mes employés peuvent-ils s'en servir&nbsp;?</summary><p>Oui, et chaque mécanicien a sa propre ligne de planning dans l'agenda.</p></details>
-    <details class="q"><summary>Faut-il une carte bancaire pour l'essai&nbsp;?</summary><p>Non. L'essai de 14 jours se fait sans CB.</p></details>
-    <details class="q"><summary>Que se passe-t-il à la fin des 14 jours&nbsp;?</summary><p>Vous choisissez de passer à l'abonnement ou non : mensuel à 49,99 € HT par mois, ou annuel à 499 € HT par an (2 mois offerts). Rien n'est facturé sans votre accord.</p></details>
-    <details class="q"><summary>Faut-il installer un logiciel&nbsp;?</summary><p>Non. Vous ouvrez Kaarz dans votre navigateur et vous vous connectez avec votre compte.</p></details>
-    <details class="q"><summary>Puis-je arrêter quand je veux&nbsp;?</summary><p>Oui, la formule mensuelle est sans engagement. La formule annuelle est payée pour un an.</p></details>
-  </div>
-</section>
-
-<section class="final">
+<!-- 3. PROBLÈMES -->
+<section class="sec" aria-labelledby="pains-t">
   <div class="wrap">
-    <h2 class="d">Faites votre prochain devis avec Kaarz</h2>
-    <p>14 jours pour l'essayer, sans CB. Puis 49,99 € HT par mois, ou 499 € HT par an si vous le gardez.</p>
-    <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:final">Essayer gratuitement 14 jours</a>
+    <div class="sec-head">
+      <h2 class="d h2" id="pains-t">Votre journée ne s'arrête pas quand l'atelier ferme</h2>
+      <p class="lead">Ce n'est pas la mécanique qui fatigue le plus. C'est tout ce qu'il faut gérer autour.</p>
+    </div>
+    <ul class="pains">
+      <li><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><h3>La facture recopiée le soir</h3><p>Le devis est sur papier, l'OR sur un carnet, la facture dans un tableur. Vous ressaisissez tout, une fois l'atelier fermé.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><h3>L'info partout, sauf sous la main</h3><p>Le numéro du client dans votre téléphone, l'historique du véhicule dans un classeur, le kilométrage sur un post-it.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Qui fait quoi aujourd'hui&nbsp;?</h3><p>Le tableau blanc ne suit pas quand un client décale ou qu'une pièce n'arrive pas. L'équipe le découvre en arrivant.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Des devis qui dorment</h3><p>Envoyés, puis oubliés. Sans liste, personne ne sait lesquels attendent encore une réponse du client.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><h3>Ce qui reste à encaisser</h3><p>Quelles factures sont payées&nbsp;? Combien est rentré ce mois-ci&nbsp;? Pour le savoir, il faut ressortir les papiers.</p></li>
+      <li><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><h3>La pièce qui manque au mauvais moment</h3><p>Le dernier bidon d'huile est parti, personne ne l'a noté, et la voiture reste sur le pont.</p></li>
+    </ul>
   </div>
 </section>
 
+<!-- 4. LA SOLUTION : le parcours d'une voiture dans Kaarz -->
+<section class="sec dark" aria-labelledby="flow-t" id="solution">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="d h2" id="flow-t">Kaarz suit la voiture, de son arrivée à l'encaissement</h2>
+      <p class="lead">Chaque étape reprend ce qui a été saisi à l'étape d'avant. Vous n'écrivez jamais deux fois la même chose.</p>
+    </div>
+    <ol class="flow">
+      <li><span class="n" aria-hidden="true">1</span><div><h3>La plaque</h3><p>Tapez l'immatriculation : marque, modèle et année sont remplis, le client est retrouvé.</p><div class="ui"><span class="plate"><i>F</i><b>EF-456-GH</b></span><span class="ok">Citroën C3, 2019</span></div></div></li>
+      <li><span class="n" aria-hidden="true">2</span><div><h3>L'ordre de réparation</h3><p>Ouvert depuis le rendez-vous, en un clic. Vous suivez son statut jusqu'à la remise des clés.</p><div class="ui"><span class="pill blue">En cours</span><span class="pill sun">En attente</span><span class="pill mint">Prête</span></div></div></li>
+      <li><span class="n" aria-hidden="true">3</span><div><h3>Le devis</h3><p>Vos prestations et vos pièces, avec leurs prix. Envoyé au client par e-mail, en PDF.</p><div class="ui">Devis 461,30 € HT<span class="ok">Envoyé</span></div></div></li>
+      <li><span class="n" aria-hidden="true">4</span><div><h3>La facture</h3><p>Créée depuis le devis en un clic, numérotée, avec vos mentions et votre IBAN.</p><div class="ui">Facture 2026-0042<span class="ok">Émise</span></div></div></li>
+      <li><span class="n" aria-hidden="true">5</span><div><h3>L'encaissement</h3><p>« Marquer payée », et votre tableau de bord comme le journal des ventes sont à jour.</p><div class="ui">Encaissé ce mois<span class="ok">+ 553,56 €</span></div></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. FONCTIONNALITÉS -->
+<section class="sec grey" id="fonctionnalites" aria-labelledby="feat-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="d h2" id="feat-t">Ce que Kaarz change dans votre journée</h2>
+      <p class="lead">Pas une liste de fonctions : quatre moments où vous gagnez du temps, et ce que vous voyez à l'écran.</p>
+    </div>
+
+    <div class="feat">
+      <div class="ft">
+        <h3>Savoir où vous en êtes en ouvrant l'appli</h3>
+        <p>L'écran « Aujourd'hui » rassemble ce qui compte : l'argent encaissé, ce qui reste à encaisser, les devis en attente, les voitures à l'atelier et les rendez-vous du jour.</p>
+        <ul class="chk"><li>Encaissé ce mois et à encaisser, toujours à jour</li><li>Les rendez-vous du jour, mécanicien par mécanicien</li><li>Les pièces à recommander signalées</li></ul>
+        <p class="solves"><b>Fini :</b> ressortir les papiers pour savoir où en est le mois.</p>
+      </div>
+      <div class="scr" aria-label="Écran Aujourd'hui, données d'exemple" role="img">
+        <div class="scr-h"><b>Aujourd'hui</b><span class="pill grey">Exemple</span></div>
+        <div class="kpis">
+          <div class="kpi m"><small>Encaissé ce mois</small><b>8 412 €</b></div>
+          <div class="kpi s"><small>À encaisser</small><b>1 236 €</b></div>
+          <div class="kpi v"><small>Devis en attente</small><b>2 180 €</b></div>
+          <div class="kpi b"><small>À l'atelier</small><b>5</b></div>
+        </div>
+        <div class="two">
+          <div class="box"><b>Rendez-vous du jour</b>
+            <div class="li"><span>8 h · Vidange 208</span><small>Karim</small></div>
+            <div class="li"><span>10 h · Révision 3008</span><small>Léa</small></div>
+            <div class="li"><span>14 h · Plaquettes Clio</span><small>Karim</small></div>
+          </div>
+          <div class="box"><b>À recommander</b>
+            <div class="li"><span>Huile 5W30, 5 L</span><span class="pill coral">2 restants</span></div>
+            <div class="li"><span>Filtre à air C3</span><span class="pill coral">1 restant</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat rev">
+      <div class="ft">
+        <h3>La facture est prête avant que le client reparte</h3>
+        <p>Le devis devient une facture en un clic. Numérotation, TVA, mentions légales et IBAN sont ajoutés pour vous. Vous l'envoyez par e-mail en PDF depuis Kaarz.</p>
+        <ul class="chk"><li>Devis, OR et factures envoyés par e-mail</li><li>Une facture émise ne se modifie plus : un avoir la corrige</li><li>Le paiement noté d'un clic, « Marquer payée »</li></ul>
+        <p class="solves"><b>Fini :</b> la paperasse recopiée le soir, et les erreurs qui vont avec.</p>
+      </div>
+      <div class="scr" aria-label="Facture dans Kaarz, données d'exemple" role="img">
+        <div class="scr-h"><div><b>Facture 2026-0042</b><div style="color:var(--mute);font-size:12px">Émise le 18/12/2026, payable à réception</div></div><span class="pill mint">Émise</span></div>
+        <div class="doc-l">
+          <div><span>Kit distribution</span><span>212,40 €</span></div>
+          <div><span>Pompe à eau</span><span>68,90 €</span></div>
+          <div><span>Main-d'œuvre, 3 h</span><span>180,00 €</span></div>
+        </div>
+        <div class="doc-t"><span>Total HT</span><b>461,30 €</b><span>TVA 20 %</span><b>92,26 €</b><span class="big">Total TTC</span><b class="big">553,56 €</b></div>
+        <div class="doc-a"><span class="p">Envoyer par e-mail</span><span>Aperçu PDF</span><span>Marquer payée</span></div>
+        <p class="legal">IBAN FR76 •••• •••• •••• 123. Pénalités de retard, indemnité forfaitaire de 40 € pour frais de recouvrement. Escompte pour paiement anticipé : néant.</p>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="ft">
+        <h3>Un planning que toute l'équipe suit</h3>
+        <p>Chaque mécanicien a sa ligne dans l'agenda. Vous posez les rendez-vous, vous voyez qui est libre, et un rendez-vous devient un ordre de réparation sans rien ressaisir.</p>
+        <ul class="chk"><li>Vue semaine sur ordinateur, vue liste sur téléphone</li><li>Rendez-vous liés au client et au véhicule</li><li>Le lieu d'intervention noté, à l'atelier ou chez le client</li></ul>
+        <p class="solves"><b>Fini :</b> le tableau blanc que personne ne met à jour.</p>
+      </div>
+      <div class="scr" aria-label="Agenda par mécanicien, données d'exemple" role="img">
+        <div class="scr-h"><b>Lundi 14 décembre</b><span class="pill grey">Exemple</span></div>
+        <div class="week">
+          <div></div><div class="hd"><i style="background:var(--blue)"></i>Karim</div><div class="hd"><i style="background:var(--mint)"></i>Léa</div><div class="hd"><i style="background:var(--sun)"></i>Tom</div>
+          <div class="hr">8 h</div><div class="c"><div class="ev a">Vidange 208<small>8 h à 9 h 30</small></div></div><div class="c"></div><div class="c"><div class="ev c">Diagnostic C3<small>8 h à 10 h</small></div></div>
+          <div class="hr">10 h</div><div class="c"></div><div class="c"><div class="ev b">Révision 3008<small>10 h à 13 h</small></div></div><div class="c"></div>
+          <div class="hr">14 h</div><div class="c"><div class="ev a">Plaquettes Clio<small>14 h à 15 h 30</small></div></div><div class="c"></div><div class="c"><div class="ev c">Distribution Yaris<small>14 h à 17 h</small></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat rev">
+      <div class="ft">
+        <h3>Chaque véhicule garde sa mémoire</h3>
+        <p>La plaque suffit pour retrouver la fiche : le propriétaire, les ordres de réparation, les devis et les factures. Quand le client rappelle, vous avez la réponse sous les yeux.</p>
+        <ul class="chk"><li>Recherche par plaque ou par nom de client</li><li>Marque, modèle et année remplis depuis la plaque</li><li>Tout l'historique des interventions</li></ul>
+        <p class="solves"><b>Fini :</b> chercher dans le classeur ce qui a été fait la dernière fois.</p>
+      </div>
+      <div class="scr hist" aria-label="Fiche véhicule, données d'exemple" role="img">
+        <div class="scr-h"><span class="plate lg"><i>F</i><b>EF-456-GH</b></span><span class="pill grey">Exemple</span></div>
+        <div class="vf"><span>Véhicule</span><b>Citroën C3, 2019</b><span>Client</span><b>M. Leroy, 06 •• •• •• 42</b></div>
+        <div class="box"><b>Historique</b>
+          <div class="li"><span><b>OR-0118</b> Distribution, pompe à eau</span><span class="pill mint">Prête</span></div>
+          <div class="li"><span><b>2026-0031</b> Révision 60 000 km</span><span class="pill grey">Payée</span></div>
+          <div class="li"><span><b>2025-0207</b> Pneus avant ×2</span><span class="pill grey">Payée</span></div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="minis">
+      <li><h3>Stock et seuil d'alerte</h3><p>Le stock par référence, et les pièces à recommander avant qu'elles manquent.</p></li>
+      <li><h3>Le journal des ventes pour votre comptable</h3><p>Une ligne par facture, la TVA taux par taux, dans un fichier Excel prêt à envoyer.</p></li>
+      <li><h3>Sur téléphone, sans application</h3><p>Kaarz s'ouvre dans le navigateur, avec une barre d'onglets pensée pour le pouce.</p></li>
+      <li><h3>Mécaniciens mobiles et pare-brise</h3><p>Le lieu d'intervention est noté sur chaque rendez-vous et chaque OR.</p></li>
+      <li><h3>Vos prestations, réutilisées</h3><p>Main-d'œuvre et forfaits enregistrés une fois, repris dans chaque devis.</p></li>
+      <li><h3>Une équipe Kaarz qui répond</h3><p>Une messagerie dans l'appli pour poser vos questions, et un guide « Bien démarrer ».</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. COMMENT ÇA MARCHE -->
+<section class="sec" aria-labelledby="how-t" id="demarrer">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="d h2" id="how-t">Trois étapes pour faire votre première facture</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="n" aria-hidden="true">1</span><h3>Créez votre compte</h3><p>Une adresse e-mail et un mot de passe. Pas de carte bancaire, rien à installer.</p></li>
+      <li><span class="n" aria-hidden="true">2</span><h3>Renseignez votre garage</h3><p>Vos coordonnées, SIRET, TVA et IBAN, puis vos prestations habituelles. Ils apparaissent ensuite sur chaque devis et chaque facture.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>Ouvrez votre premier OR</h3><p>Le guide « Bien démarrer » vous accompagne pas à pas, jusqu'à la première facture encaissée.</p></li>
+    </ol>
+    <div class="after-steps">
+      <a class="btn" href="https://kaarz-black.vercel.app/signup" data-track="cta:etapes" data-ev="primary">Créer mon espace Kaarz</a>
+      <p>Gratuit pendant 14 jours, sans carte bancaire.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. AVANT / APRÈS -->
+<section class="sec grey" aria-labelledby="vs-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="d h2" id="vs-t">Le même garage, organisé autrement</h2>
+      <p class="lead">Vous gardez votre façon de travailler. Ce qui change, c'est l'endroit où se trouve l'information.</p>
+    </div>
+    <div class="vs" role="table" aria-label="Comparaison entre la gestion habituelle et Kaarz">
+      <div class="vs-r vs-h" role="row"><span role="columnheader"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sujet</span></span><span role="columnheader">Sans logiciel</span><span role="columnheader">Avec Kaarz</span></div>
+      <div class="vs-r" role="row"><span class="k" role="rowheader">Devis</span><span role="cell">Sur papier ou dans un tableur, envoyé quand on y pense.</span><span role="cell">Fait depuis l'OR avec vos prestations, envoyé par e-mail.</span></div>
+      <div class="vs-r" role="row"><span class="k" role="rowheader">Facture</span><span role="cell">Recopiée le soir à partir du devis.</span><span role="cell">Créée depuis le devis en un clic, avec les mentions.</span></div>
+      <div class="vs-r" role="row"><span class="k" role="rowheader">Historique</span><span role="cell">Dans un classeur, ou dans la tête du patron.</span><span role="cell">Sur la fiche du véhicule, retrouvée par la plaque.</span></div>
+      <div class="vs-r" role="row"><span class="k" role="rowheader">Planning</span><span role="cell">Un tableau blanc à l'atelier.</span><span role="cell">Un agenda par mécanicien, visible aussi sur téléphone.</span></div>
+      <div class="vs-r" role="row"><span class="k" role="rowheader">Encaissements</span><span role="cell">Le relevé bancaire à pointer.</span><span role="cell">« Encaissé ce mois » et « À encaisser » à l'écran.</span></div>
+      <div class="vs-r" role="row"><span class="k" role="rowheader">Comptable</span><span role="cell">Un carton de factures en fin de mois.</span><span role="cell">Le journal des ventes en un fichier Excel.</span></div>
+      <div class="vs-r" role="row"><span class="k" role="rowheader">Stock</span><span role="cell">On s'aperçoit du manque en pleine réparation.</span><span role="cell">Les pièces à recommander sont signalées.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. DÉMONSTRATION -->
+<section class="sec dark" id="demo" aria-labelledby="demo-t">
+  <div class="wrap demo-g">
+    <div>
+      <h2 class="d h2" id="demo-t">Essayez : tapez une plaque</h2>
+      <p class="lead">Dans Kaarz, le devis part du véhicule. Choisissez une voiture ou tapez sa plaque, et regardez le devis se remplir.</p>
+      <!-- Emplacement vidéo (30 à 60 s) : renseigner VIDEO plus bas dans le script ; elle s'affiche alors à la place de la démo. -->
+      <div class="video" id="video" hidden></div>
+      <div class="demo-cta">
+        <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:demo" data-ev="primary">Découvrir Kaarz</a>
+        <p>14 jours gratuits, sans carte bancaire.</p>
+      </div>
+    </div>
+    <div class="demo" id="demoBox" aria-label="Démonstration interactive du devis">
+      <div class="demo-h"><b class="d" style="font-size:20px">Nouveau devis</b><span class="pill sun">Démo</span></div>
+      <div class="finder"><label><i aria-hidden="true">F</i><input id="plateIn" type="text" autocomplete="off" spellcheck="false" maxlength="9" value="AB-123-CD" aria-label="Plaque d'immatriculation"></label></div>
+      <div class="chips" role="group" aria-label="Plaques d'exemple">
+        <button class="chip" type="button" data-p="AB-123-CD" aria-pressed="true">Clio IV</button>
+        <button class="chip" type="button" data-p="GH-482-JK" aria-pressed="false">Peugeot 208</button>
+        <button class="chip" type="button" data-p="MN-905-PQ" aria-pressed="false">Citroën C3</button>
+      </div>
+      <div class="veh" id="veh" aria-live="polite"></div>
+      <div class="lines" id="lines"></div>
+      <div class="tot"><div><small id="ht">Total HT</small><small>TVA 20 %</small></div><div style="text-align:right"><small>Total TTC</small><span class="n" id="ttc">0,00 €</span></div></div>
+      <p class="hint">Données d'exemple. Dans Kaarz, ce sont vos clients, vos véhicules et vos prix.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. TARIFS -->
+<section class="sec" id="tarif" aria-labelledby="price-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="d h2" id="price-t">Un prix clair, tout compris</h2>
+      <p class="lead">Les deux formules donnent accès à tout Kaarz. Elles commencent par 14 jours d'essai gratuit, sans carte bancaire.</p>
+    </div>
+    <div class="price-g">
+      <div class="plan">
+        <p class="name">Mensuel</p>
+        <p class="amt">49,99&nbsp;€<small> HT / mois</small></p>
+        <p class="eq">Sans engagement, soit 599,88 € HT sur un an.</p>
+        <a class="btn" href="https://kaarz-black.vercel.app/signup" data-track="cta:pricing-mensuel" data-ev="primary" data-ev2="pricing">Essayer gratuitement 14 jours</a>
+        <p class="terms">Arrêtez quand vous voulez.</p>
+      </div>
+      <div class="plan best">
+        <p class="name">Annuel <span class="pill sun">2 mois offerts</span></p>
+        <p class="amt">499&nbsp;€<small> HT / an</small></p>
+        <p class="eq">Soit 41,58 € HT par mois, 100,88 € d'économie sur un an.</p>
+        <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:pricing-annuel" data-ev="primary" data-ev2="pricing">Essayer gratuitement 14 jours</a>
+        <p class="terms">Payé une fois pour un an.</p>
+      </div>
+    </div>
+    <div class="incl">
+      <div>
+        <h3>Inclus dans les deux formules</h3>
+        <ul class="chk">
+          <li>Clients et véhicules, recherche par plaque</li>
+          <li>Ordres de réparation et suivi de l'atelier</li>
+          <li>Devis, factures et avoirs, envoyés par e-mail en PDF</li>
+          <li>Agenda avec une ligne par mécanicien</li>
+          <li>Stock avec seuil d'alerte</li>
+          <li>Tableau de bord et journal des ventes pour le comptable</li>
+          <li>Guide « Bien démarrer » et messagerie avec l'équipe Kaarz</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bon à savoir</h3>
+        <ul class="know">
+          <li>Les prix sont hors taxes, TVA en plus.</li>
+          <li>Le remplissage automatique par plaque est limité à 50 recherches par jour et par garage.</li>
+          <li>À la fin de l'essai, rien n'est facturé sans votre accord.</li>
+          <li>Une question avant de commencer&nbsp;? Écrivez à <a href="mailto:contact@gokaarz.fr?subject=Question%20sur%20Kaarz" data-track="contact:tarif">contact@gokaarz.fr</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FAQ -->
+<section class="sec grey" id="faq" aria-labelledby="faq-t">
+  <div class="wrap faq">
+    <h2 class="d h2" id="faq-t" style="margin-bottom:36px">Vos questions avant d'essayer</h2>
+    <details class="q"><summary>À quels garages s'adresse Kaarz&nbsp;?</summary><div class="a"><p>Aux garages indépendants, seuls ou avec une petite équipe, et aux professionnels qui se déplacent : mécaniciens mobiles, poseurs de pare-brise, débosseleurs. Si vous faites des devis, des ordres de réparation et des factures pour des véhicules, Kaarz est fait pour vous.</p></div></details>
+    <details class="q"><summary>Est-ce facile à prendre en main&nbsp;?</summary><div class="a"><p>Oui. Le guide « Bien démarrer » vous mène pas à pas de la fiche du garage à la première facture encaissée, et se coche tout seul à mesure que vous avancez. Les écrans reprennent le vocabulaire de l'atelier : OR, devis, facture, plaque.</p></div></details>
+    <details class="q"><summary>Combien coûte Kaarz&nbsp;?</summary><div class="a"><p>49,99 € HT par mois sans engagement, ou 499 € HT par an (2 mois offerts). Les deux formules donnent accès à tout, et commencent par 14 jours d'essai gratuit.</p></div></details>
+    <details class="q"><summary>Comment commencer&nbsp;?</summary><div class="a"><p>Créez votre compte avec votre e-mail et un mot de passe, sans carte bancaire. Vous êtes dans Kaarz en quelques secondes, sur ordinateur ou sur téléphone, sans rien installer.</p></div></details>
+    <details class="q"><summary>Puis-je obtenir une démonstration&nbsp;?</summary><div class="a"><p>Vous pouvez essayer la démo plus haut sur cette page, puis tester Kaarz avec vos vrais clients pendant 14 jours : c'est la démonstration la plus fidèle. Pour toute question, écrivez-nous à <a href="mailto:contact@gokaarz.fr?subject=Demande%20de%20d%C3%A9monstration%20Kaarz" data-track="contact:faq-demo" data-ev="secondary">contact@gokaarz.fr</a>.</p></div></details>
+    <details class="q"><summary>Comment mes données sont-elles protégées&nbsp;?</summary><div class="a"><p>Vos données sont hébergées dans l'Union européenne, à Paris. L'accès se fait avec votre compte, et chaque garage ne voit que ses propres données : la règle est appliquée par la base de données elle-même, pas seulement par l'affichage.</p><p>Le détail est sur la page <a href="https://kaarz-black.vercel.app/confidentialite" data-track="link:confidentialite">Confidentialité</a>.</p></div></details>
+    <details class="q"><summary>Existe-t-il un accompagnement&nbsp;?</summary><div class="a"><p>Oui. Le guide « Bien démarrer » est dans l'appli, et la rubrique Messages vous permet d'écrire directement à l'équipe Kaarz. Vous pouvez aussi nous joindre à contact@gokaarz.fr.</p></div></details>
+    <details class="q"><summary>Faut-il une carte bancaire pour l'essai&nbsp;?</summary><div class="a"><p>Non. L'essai de 14 jours se fait sans carte bancaire. À la fin, vous choisissez de continuer ou non : rien n'est facturé sans votre accord.</p></div></details>
+    <details class="q"><summary>Les factures sont-elles en règle&nbsp;?</summary><div class="a"><p>Elles reprennent les mentions obligatoires : vos informations d'entreprise, celles du client, la TVA, les conditions de paiement et votre IBAN. Elles sont numérotées à la suite, et une facture émise ne peut plus être modifiée : on la corrige par un avoir. Faites tout de même valider vos mentions par votre comptable.</p></div></details>
+    <details class="q"><summary>J'ai déjà un logiciel ou un tableur.</summary><div class="a"><p>Kaarz fonctionne seul, sans branchement à installer. Le plus simple est de commencer avec vos prochains clients, puis d'ajouter les autres au fil de leurs visites.</p></div></details>
+  </div>
+</section>
+
+<!-- 11. CTA FINAL -->
+<section class="final" aria-labelledby="final-t">
+  <div class="wrap">
+    <h2 class="d" id="final-t">Votre garage peut fonctionner autrement.</h2>
+    <p>Ouvrez votre espace Kaarz et faites votre premier ordre de réparation aujourd'hui.</p>
+    <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:final" data-ev="primary">Essayer gratuitement 14 jours</a>
+    <ul class="ticks"><li>Sans carte bancaire</li><li>Rien à installer</li><li>Puis 49,99 € HT par mois, sans engagement</li></ul>
+  </div>
+</section>
+
+</main>
+
+<!-- 12. PIED DE PAGE -->
 <footer>
   <div class="wrap">
-    <span>© 2026 Kaarz · SIRET 984 083 584 00016</span>
-    <span class="foot-links"><a href="https://kaarz-black.vercel.app/login" data-track="login:footer">Connexion</a> · <a href="https://kaarz-black.vercel.app/confidentialite" data-track="link:confidentialite">Confidentialité</a> · <button type="button" class="linkbtn" id="kzCookies">Gérer les cookies</button></span>
+    <div class="foot">
+      <div>
+        <a class="brand" href="#" aria-label="Kaarz, retour en haut" style="color:#fff">
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#FFC20E"/><path d="M9 7v14M9 14l9-7M9 14l9 7" stroke="#0F1C2E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Kaarz</a>
+        <p>Le logiciel de gestion des garages indépendants.</p>
+      </div>
+      <div>
+        <h3>Kaarz</h3>
+        <ul>
+          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#demo">Démo</a></li>
+          <li><a href="#tarif" data-track="nav:tarif-footer" data-ev="pricing">Tarifs</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="https://kaarz-black.vercel.app/signup" data-track="cta:footer" data-ev="primary">Essai gratuit</a></li>
+          <li><a href="https://kaarz-black.vercel.app/login" data-track="login:footer">Connexion</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:contact@gokaarz.fr" data-track="contact:footer">contact@gokaarz.fr</a></li>
+          <li><a href="https://www.facebook.com/111910035228277" rel="noopener" target="_blank" data-track="social:facebook">Facebook</a></li>
+          <li><a href="https://www.instagram.com/gokaarz/" rel="noopener" target="_blank" data-track="social:instagram">Instagram</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Informations</h3>
+        <ul>
+          <li><a href="/mentions-legales" data-track="link:mentions">Mentions légales</a></li>
+          <li><a href="https://kaarz-black.vercel.app/confidentialite" data-track="link:confidentialite">Confidentialité</a></li>
+          <!-- CGU / CGV : ajouter le lien quand le document existe -->
+          <li><button type="button" class="linkbtn" id="kzCookies">Gérer les cookies</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-b"><span>© 2026 Kaarz</span><span>SIRET 984 083 584 00016</span></div>
   </div>
 </footer>
 
+<div class="sticky" id="sticky" aria-hidden="true">
+  <small>14 jours gratuits, sans CB</small>
+  <a class="btn sun" href="https://kaarz-black.vercel.app/signup" data-track="cta:sticky" data-ev="primary" tabindex="-1">Essayer Kaarz</a>
+</div>
+
 <script>
+/* ---------- Variantes par angle publicitaire ----------
+   Une même page, des textes de hero différents selon l'adresse :
+   /organisation, /gain-de-temps, /clients, /suivi, /pilotage (réécrites vers cette page par vercel.json)
+   ou ?angle=organisation. Pour un nouvel angle : ajouter une entrée ici et une ligne dans vercel.json. */
+var ANGLES={
+  'organisation':{
+    h1:"Un atelier organisé, du rendez-vous à la remise des clés.",
+    sub:"Kaarz réunit l'agenda de vos mécaniciens, les ordres de réparation et leur statut au même endroit. Chacun sait ce qu'il a à faire, et vous voyez où en est chaque voiture.",
+    title:"Kaarz, organisez votre atelier : agenda, OR et suivi des réparations"},
+  'gain-de-temps':{
+    h1:"Fini la facture recopiée le soir.",
+    sub:"Avec Kaarz, le devis devient une facture en un clic, avec vos mentions et votre IBAN. Vous l'envoyez par e-mail avant que le client reparte, et votre soirée vous appartient.",
+    title:"Kaarz, devis et factures de garage en un clic"},
+  'clients':{
+    h1:"Tapez la plaque, retrouvez le client et tout son historique.",
+    sub:"Kaarz garde la mémoire de chaque véhicule : propriétaire, interventions, devis et factures. Quand un client rappelle, vous avez la réponse sous les yeux.",
+    title:"Kaarz, fichier clients et historique véhicule pour garage"},
+  'suivi':{
+    h1:"Chaque voiture de l'atelier, suivie de bout en bout.",
+    sub:"En cours, en attente, prête : avec Kaarz, vous savez où en est chaque ordre de réparation, ce qui a été devisé, facturé et encaissé.",
+    title:"Kaarz, suivi des ordres de réparation pour garage"},
+  'pilotage':{
+    h1:"Vos chiffres du mois en ouvrant l'appli.",
+    sub:"Encaissé, à encaisser, devis en attente, voitures à l'atelier : Kaarz vous montre l'état de votre garage chaque matin, et prépare le journal des ventes pour votre comptable.",
+    title:"Kaarz, tableau de bord et pilotage du garage"}
+};
+var KZ_ANGLE=(function(){
+  var a=new URLSearchParams(location.search).get('angle')||location.pathname.replace(/^\/|\/$/g,'');
+  var c=ANGLES[a];if(!c)return '';
+  document.querySelector('[data-angle=h1]').textContent=c.h1;
+  document.querySelector('[data-angle=sub]').textContent=c.sub;
+  if(c.title)document.title=c.title;
+  return a;
+})();
+
+/* ---------- Vidéo de démonstration ----------
+   Mettre le fichier (MP4 H.264, 30 à 60 s, sous-titré car souvent lu sans le son) dans /video/ puis renseigner src et poster. */
+var VIDEO={src:'',poster:''};
+
 (function(){
+  /* démo du devis */
   var fmt=function(n){return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'};
   var DATA={
-    'AB-123-CD':{car:'Renault Clio IV · 2017',who:'M. Dupont',items:[['Vidange huile + filtre',95],['Plaquettes de frein avant',128],['Main-d\u2019œuvre, 1,5 h',90]]},
-    'GH-482-JK':{car:'Peugeot 208 · 2020',who:'Mme Martin',items:[['Vidange et filtre à air',110],['Pneus avant ×2',164],['Main-d\u2019œuvre, 1 h',60]]},
-    'MN-905-PQ':{car:'Citroën C3 · 2019',who:'M. Bernard',items:[['Diagnostic voyant moteur',60],['Remplacement capteur',85],['Main-d\u2019œuvre, 1 h',60]]}
+    'AB-123-CD':{car:'Renault Clio IV, 2017',who:'M. Dupont',items:[['Vidange huile + filtre',95],['Plaquettes de frein avant',128],['Main-d\u2019œuvre, 1,5 h',90]]},
+    'GH-482-JK':{car:'Peugeot 208, 2020',who:'Mme Martin',items:[['Vidange et filtre à air',110],['Pneus avant ×2',164],['Main-d\u2019œuvre, 1 h',60]]},
+    'MN-905-PQ':{car:'Citroën C3, 2019',who:'M. Bernard',items:[['Diagnostic voyant moteur',60],['Remplacement capteur',85],['Main-d\u2019œuvre, 1 h',60]]}
   };
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var inp=document.getElementById('plateIn'),veh=document.getElementById('veh'),lines=document.getElementById('lines'),
@@ -611,7 +974,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       veh.innerHTML='<div><b>Aucun véhicule trouvé</b><small>Dans cette démo, essayez une des plaques proposées.</small></div>';
       lines.innerHTML='';ht.textContent='Total HT';count(0);return;
     }
-    veh.innerHTML='<div><b>'+d.car+'</b><small>Client : '+d.who+'</small></div><span class="tag" style="background:#D4F3E1;color:#0c6b36;align-self:center">Fiche retrouvée</span>';
+    veh.innerHTML='<div><b>'+d.car+'</b><small>Client : '+d.who+'</small></div><span class="pill mint">Fiche retrouvée</span>';
     var sum=0;lines.innerHTML='';
     d.items.forEach(function(it,i){
       sum+=it[1];
@@ -629,33 +992,32 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   chips.forEach(function(c){c.addEventListener('click',function(){inp.value=c.dataset.p;show(c.dataset.p)})});
   show('AB-123-CD');
 
-  /* onglets */
-  var tabs=[].slice.call(document.querySelectorAll('.tab')),panels=[].slice.call(document.querySelectorAll('.panel'));
-  function pick(t,focus){
-    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');x.tabIndex=x===t?0:-1});
-    panels.forEach(function(p){var on=p.id===t.dataset.t;p.hidden=!on;p.classList.toggle('on',on)});
-    if(focus)t.focus();
+  /* vidéo : remplace la démo interactive quand elle existe */
+  if(VIDEO.src){
+    var box=document.getElementById('video'),v=document.createElement('video');
+    v.src=VIDEO.src;v.controls=true;v.playsInline=true;v.preload='none';if(VIDEO.poster)v.poster=VIDEO.poster;
+    v.setAttribute('aria-label','Vidéo de démonstration de Kaarz');
+    box.appendChild(v);box.hidden=false;box.style.marginTop='32px';
+    document.getElementById('demoBox').hidden=true;
+    document.getElementById('demo-t').textContent='Kaarz en une minute';
+    v.addEventListener('play',function(){if(!v.dataset.p){v.dataset.p=1;window.kzEvent&&kzEvent('video_play',{label:'demo'})}});
   }
-  tabs.forEach(function(t,i){
-    t.tabIndex=i?-1:0;
-    t.addEventListener('click',function(){pick(t)});
-    t.addEventListener('keydown',function(e){
-      var k=e.key,n=null;
-      if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];else if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
-      if(n){e.preventDefault();pick(n,true)}
-    });
-  });
 
-  /* apparition douce au défilement */
-  var rv=[].slice.call(document.querySelectorAll('.rv'));
-  if('IntersectionObserver' in window&&!reduce){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-    rv.forEach(function(el){io.observe(el)});
-  }else rv.forEach(function(el){el.classList.add('in')});
+  /* navigation et barre fixe mobile */
+  var navw=document.getElementById('navw'),sticky=document.getElementById('sticky'),hero=document.querySelector('.hero'),fin=document.querySelector('.final');
+  function onScroll(){
+    var y=scrollY||0;navw.classList.toggle('stuck',y>40);
+    var past=hero.getBoundingClientRect().bottom<0,atEnd=fin.getBoundingClientRect().top<innerHeight;
+    var cc=document.getElementById('kzCc'),on=past&&!atEnd&&(!cc||cc.hidden);
+    sticky.classList.toggle('on',on);sticky.setAttribute('aria-hidden',on?'false':'true');
+    sticky.querySelector('a').tabIndex=on?0:-1;
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
 </script>
+
 <div class="cc" id="kzCc" role="dialog" aria-live="polite" aria-label="Cookies et mesure d'audience" hidden>
-  <p><b>On mesure l'audience de ce site.</b> Sans votre accord, uniquement de façon anonyme. Si vous acceptez, un identifiant est gardé 13 mois pour suivre votre parcours sur le site et le relier à votre compte si vous vous inscrivez, et le pixel Meta (Facebook, Instagram) est activé pour mesurer nos publicités. <a href="https://kaarz-black.vercel.app/confidentialite">En savoir plus</a></p>
+  <p><b>On mesure l'audience de ce site.</b> Sans votre accord, uniquement de façon anonyme. Si vous acceptez, un identifiant est gardé 13 mois pour suivre votre parcours sur le site et le relier à votre compte si vous vous inscrivez, et le pixel Meta (Facebook, Instagram)<span id="kzGaTxt" hidden> et Google Analytics</span> est activé pour mesurer nos publicités. <a href="https://kaarz-black.vercel.app/confidentialite">En savoir plus</a></p>
   <div class="cc-b"><button type="button" class="no" id="kzNo">Refuser</button><button type="button" class="yes" id="kzYes">Accepter</button></div>
 </div>
 
@@ -663,7 +1025,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 /* Mesure d'audience Kaarz (données stockées dans la base Kaarz, aucun outil tiers).
    - Sans consentement : événements anonymes (pages, source, clics, défilement, temps), ni cookie ni identifiant.
    - Avec consentement : identifiant aléatoire gardé 13 mois (localStorage), joint aux événements et transmis à l'inscription.
-   - Avec consentement seulement : pixel Meta (PageView ici, StartTrial côté appli après inscription, signalé par mc=1).
+   - Avec consentement seulement : pixel Meta (PageView ici, StartTrial côté appli après inscription, signalé par mc=1),
+     et Google Analytics 4 si GA4_ID est renseigné.
    Le choix lui-même est mémorisé (nécessaire pour ne pas redemander) et expire aussi au bout de 13 mois. */
 (function(){
   var API='https://kaarz-black.vercel.app/api/t',APP='https://kaarz-black.vercel.app',TTL=395*864e5;
@@ -691,6 +1054,17 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     fbq('init',PIXEL);fbq('track','PageView');
   }
   if(vid)pixel();
+
+  /* Google Analytics 4 : vide = jamais chargé. Renseigner l'identifiant G-XXXXXXX réel pour l'activer (après « Accepter » seulement). */
+  var GA4_ID='';
+  if(GA4_ID)document.getElementById('kzGaTxt').hidden=false;
+  function ga4(){
+    if(!GA4_ID||window.gtag)return;
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID;document.head.appendChild(s);
+    gtag('js',new Date());gtag('config',GA4_ID,{anonymize_ip:true});
+  }
+  if(vid)ga4();
 
   /* VisiteQualifiee (article ecomads.fr/ressources/robot) : 3 s apres une interaction ou 15 s a l'ecran, pas de robot, seulement si le pixel est consenti */
   if(!navigator.webdriver){
@@ -724,6 +1098,26 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   }
   function track(kind,extra){var e={kind:kind,path:path};for(var k in extra)e[k]=extra[k];queue.push(e);if(queue.length>=10)flush()}
 
+  /* Événements de conversion, envoyés au même moment à :
+     - la mesure Kaarz (toujours, anonyme sans consentement) sous forme de clic nommé ;
+     - Meta (événement personnalisé) et GA4, seulement après « Accepter » ;
+     - window.dataLayer, pour un futur Google Tag Manager (rien n'est envoyé tant qu'aucun outil ne le lit). */
+  var META_EV={cta_primary_click:'ClicCTAPrincipal',cta_secondary_click:'ClicCTASecondaire',pricing_click:'ClicTarifs',video_play:'LectureVideo',form_start:'DebutFormulaire',form_submit:'EnvoiFormulaire'};
+  window.kzEvent=function(name,params){
+    params=params||{};if(KZ_ANGLE)params.angle=KZ_ANGLE;
+    if(name==='video_play'||name==='form_start'||name==='form_submit')track('click',{name:('ev:'+name+':'+(params.label||'')).slice(0,120)});
+    window.dataLayer=window.dataLayer||[];dataLayer.push({event:name,label:params.label,angle:params.angle});
+    if(vid&&window.fbq&&META_EV[name])fbq('trackCustom',META_EV[name],params);
+    if(vid&&window.gtag)gtag('event',name,params);
+  };
+  var EVN={primary:'cta_primary_click',secondary:'cta_secondary_click',pricing:'pricing_click'};
+  /* formulaires futurs : <form data-form="nom"> déclenche form_start au premier champ touché et form_submit à l'envoi */
+  [].forEach.call(document.querySelectorAll('form[data-form]'),function(f){
+    var n=f.getAttribute('data-form');
+    f.addEventListener('focusin',function(){if(!f.dataset.s){f.dataset.s=1;kzEvent('form_start',{label:n})}});
+    f.addEventListener('submit',function(){kzEvent('form_submit',{label:n})});
+  });
+
   /* liens d'inscription : on transmet la source (et l'identifiant si accepté) dans l'adresse */
   function decorate(){
     [].forEach.call(document.querySelectorAll('a[href^="'+APP+'/signup"]'),function(a){
@@ -749,11 +1143,11 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       var txt=(el.textContent||'').replace(/\s+/g,' ').trim().slice(0,60);
       if(el.tagName==='SUMMARY')name='faq:'+txt;
       else if(el.classList.contains('chip'))name='demo:plaque';
-      else if(el.classList.contains('tab'))name='onglet:'+txt;
       else if(el.tagName==='A'){var h=el.getAttribute('href')||'';name=h.charAt(0)==='#'?'nav:'+(h.slice(1)||'haut'):'link:'+txt}
       else name='bouton:'+txt;
     }
     track('click',{name:name.slice(0,120)});
+    [el.getAttribute('data-ev'),el.getAttribute('data-ev2')].forEach(function(t){if(EVN[t])kzEvent(EVN[t],{label:name})});
     if(el.tagName==='A')flush();
   },true);
 
@@ -779,7 +1173,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   var cc=document.getElementById('kzCc');
   function decide(v){
     put('kz_consent',JSON.stringify({v:v,t:Date.now()}));
-    if(v==='accept'){vid=get('kz_vid')||uuid();put('kz_vid',vid);pixel()}else{vid=null;del('kz_vid');if(window.fbq)fbq('consent','revoke')}
+    if(v==='accept'){vid=get('kz_vid')||uuid();put('kz_vid',vid);pixel();ga4()}else{vid=null;del('kz_vid');if(window.fbq)fbq('consent','revoke');if(window.gtag)gtag('consent','update',{analytics_storage:'denied'})}
     cc.hidden=true;decorate();
     var ce={name:v,referrer:ref||null,device:device};for(var k in utm)ce[k]=utm[k];track('consent',ce);flush();
   }
