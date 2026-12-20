@@ -1,1 +1,10 @@
-{"cleanUrls":true}
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/organisation", "destination": "/index.html" },
+    { "source": "/gain-de-temps", "destination": "/index.html" },
+    { "source": "/clients", "destination": "/index.html" },
+    { "source": "/suivi", "destination": "/index.html" },
+    { "source": "/pilotage", "destination": "/index.html" }
+  ]
+}
