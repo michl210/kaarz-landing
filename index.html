@@ -1221,7 +1221,7 @@ var VIDEO={src:'',poster:''};
   }
 
   var q=new URLSearchParams(location.search),utm={};
-  ['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=q.get(k);if(v)utm[k]=v.slice(0,80)});
+  ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){var v=q.get(k);if(v)utm[k]=v.slice(0,80)});
   var ref='';try{var r=document.referrer&&new URL(document.referrer);if(r&&r.hostname!==location.hostname)ref=r.hostname.replace(/^www\./,'')}catch(e){}
   var device=matchMedia('(max-width: 760px)').matches?'mobile':'desktop',path=location.pathname||'/';
 
