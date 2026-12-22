@@ -1260,6 +1260,7 @@ var VIDEO={src:'',poster:''};
   var view={referrer:ref||null,device:device};for(var k in utm)view[k]=utm[k];
   track('view',view);flush();
 
+  var seenOffer={};
   document.addEventListener('click',function(e){
     var el=e.target.closest&&e.target.closest('a,button,summary,[data-track]');
     if(!el||el.closest('#kzCc'))return;
@@ -1271,6 +1272,8 @@ var VIDEO={src:'',poster:''};
       else if(el.tagName==='A'){var h=el.getAttribute('href')||'';name=h.charAt(0)==='#'?'nav:'+(h.slice(1)||'haut'):'link:'+txt}
       else name='bouton:'+txt;
     }
+    // Essais par offre : un seul clic compté par offre et par visite, pour compter des visiteurs
+    if(name.indexOf('cta:pricing-')===0){if(seenOffer[name])return;seenOffer[name]=1}
     track('click',{name:name.slice(0,120)});
     [el.getAttribute('data-ev'),el.getAttribute('data-ev2')].forEach(function(t){if(EVN[t])kzEvent(EVN[t],{label:name})});
     if(el.tagName==='A')flush();
