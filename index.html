@@ -500,6 +500,17 @@ footer{background:#0A1320;color:var(--soft);font-size:15px;padding:64px 0 36px}
   .kpi b{font-size:17px}
 }
 .row .dot{display:none;width:10px;height:10px;border-radius:50%;flex:none}
+/* menu téléphone : Tarifs, Connexion et Essai gratuit sur une seule ligne */
+@media (max-width:440px){
+  .nav-w .wrap{padding:0 14px}
+  .nav{gap:8px}
+  .nav-r{gap:10px}
+  .nav-r a.l.keep{font-size:14px}
+  .nav-r .btn.sm{font-size:14px;padding:9px 10px;white-space:nowrap}
+  .brand{font-size:20px;gap:7px}
+  .brand svg{width:26px;height:26px}
+}
+@media (max-width:340px){.nav .brand{font-size:0}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .ln{animation:none;opacity:1;transform:none}
@@ -534,7 +545,7 @@ footer{background:#0A1320;color:var(--soft);font-size:15px;padding:64px 0 36px}
       <div class="nav-r">
         <a class="l opt" href="#fonctionnalites">Fonctionnalités</a>
         <a class="l opt" href="#demo">Démo</a>
-        <a class="l" href="#tarif" data-track="nav:tarif" data-ev="pricing">Tarifs</a>
+        <a class="l keep" href="#tarif" data-track="nav:tarif" data-ev="pricing">Tarifs</a>
         <a class="l" href="#faq">Questions</a>
         <a class="l keep" href="https://kaarz-black.vercel.app/login" data-track="login:nav">Connexion</a>
         <a class="btn sm" href="https://kaarz-black.vercel.app/signup" data-track="cta:nav" data-ev="primary">Essai gratuit</a>
