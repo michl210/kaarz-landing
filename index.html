@@ -33,6 +33,9 @@
    {"@type":"Offer","name":"Annuel","price":"499","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"499","priceCurrency":"EUR","unitText":"an","valueAddedTaxIncluded":false}}]}
 ]}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "À quels garages s'adresse Kaarz ?", "acceptedAnswer": {"@type": "Answer", "text": "Aux garages indépendants, seuls ou avec une petite équipe, et aux professionnels qui se déplacent : mécaniciens mobiles, poseurs de pare-brise, débosseleurs. Si vous faites des devis, des ordres de réparation et des factures pour des véhicules, Kaarz est fait pour vous."}}, {"@type": "Question", "name": "Est-ce facile à prendre en main ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le guide « Bien démarrer » vous mène pas à pas de la fiche du garage à la première facture encaissée, et se coche tout seul à mesure que vous avancez. Les écrans reprennent le vocabulaire de l'atelier : OR, devis, facture, plaque."}}, {"@type": "Question", "name": "Combien coûte Kaarz ?", "acceptedAnswer": {"@type": "Answer", "text": "49,99 € HT par mois sans engagement, ou 499 € HT par an (2 mois offerts). Les deux formules donnent accès à tout, et commencent par 14 jours d'essai gratuit."}}, {"@type": "Question", "name": "Comment commencer ?", "acceptedAnswer": {"@type": "Answer", "text": "Créez votre compte avec votre e-mail et un mot de passe, sans carte bancaire. Vous êtes dans Kaarz en quelques secondes, sur ordinateur ou sur téléphone, sans rien installer."}}, {"@type": "Question", "name": "Puis-je obtenir une démonstration ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous pouvez essayer la démo plus haut sur cette page, puis tester Kaarz avec vos vrais clients pendant 14 jours : c'est la démonstration la plus fidèle. Pour toute question, écrivez-nous à contact@gokaarz.fr."}}, {"@type": "Question", "name": "Comment mes données sont-elles protégées ?", "acceptedAnswer": {"@type": "Answer", "text": "Vos données sont hébergées dans l'Union européenne, à Paris. L'accès se fait avec votre compte, et chaque garage ne voit que ses propres données : la règle est appliquée par la base de données elle-même, pas seulement par l'affichage. Le détail est sur la page Confidentialité."}}, {"@type": "Question", "name": "Existe-t-il un accompagnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le guide « Bien démarrer » est dans l'appli, et la rubrique Messages vous permet d'écrire directement à l'équipe Kaarz. Vous pouvez aussi nous joindre à contact@gokaarz.fr."}}, {"@type": "Question", "name": "Faut-il une carte bancaire pour l'essai ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L'essai de 14 jours se fait sans carte bancaire. À la fin, vous choisissez de continuer ou non : rien n'est facturé sans votre accord."}}, {"@type": "Question", "name": "Les factures sont-elles en règle ?", "acceptedAnswer": {"@type": "Answer", "text": "Elles reprennent les mentions obligatoires : vos informations d'entreprise, celles du client, la TVA, les conditions de paiement et votre IBAN. Elles sont numérotées à la suite, et une facture émise ne peut plus être modifiée : on la corrige par un avoir. Faites tout de même valider vos mentions par votre comptable."}}, {"@type": "Question", "name": "J'ai déjà un logiciel ou un tableur. Puis-je récupérer mes clients ?", "acceptedAnswer": {"@type": "Answer", "text": "Kaarz fonctionne seul, sans branchement à installer. Pour vos clients, envoyez-nous votre fichier (Excel, CSV ou export de votre logiciel) à contact@gokaarz.fr : nous nous occupons de le reprendre. Il n'y a pas de bouton d'import dans l'appli pour l'instant."}}, {"@type": "Question", "name": "Et la facture électronique ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque facture et chaque avoir émis peut être téléchargé au format Factur-X, le format de la facture électronique en France. La transmission par une plateforme agréée est en cours de mise en place dans Kaarz : elle n'est pas encore disponible. Pour savoir où vous en êtes de la réforme, rapprochez-vous aussi de votre comptable."}}]}
+</script>
 <style>
 :root{
   --ink:#0F1C2E;--ink2:#162740;--line:#26374F;
@@ -235,6 +238,16 @@ img,video{max-width:100%;display:block}
 .vf{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:13px;margin:14px 0}
 .vf span{color:var(--mute)}
 .hist .li b{font-weight:600}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.duo>div{background:#fff;border-radius:var(--r-lg);padding:32px 30px 34px;box-shadow:0 0 0 1px #DDE3EA;display:flex;flex-direction:column;align-items:flex-start}
+.duo h3{font-family:var(--disp);font-size:24px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.duo p{color:var(--mute);font-size:16.5px}
+.duo .chk{margin:18px 0 0;display:grid;gap:10px;font-size:15.5px}
+.duo .st{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.duo .btn{margin-top:auto}
+.duo .after{margin-top:24px;font-size:14.5px;color:var(--mute)}
+.duo .after a{color:var(--blue);font-weight:600}
 .minis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid #D3DAE3}
 .minis li{padding:28px 28px 8px 0}
 .minis li:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid #D3DAE3}
@@ -364,6 +377,7 @@ footer{background:#0A1320;color:var(--soft);font-size:15px;padding:64px 0 36px}
 }
 @media (max-width:860px){
   .pains,.minis{grid-template-columns:1fr 1fr}
+  .duo{grid-template-columns:1fr}
   .pains li,.pains li:not(:nth-child(3n+1)),.minis li,.minis li:not(:nth-child(3n+1)){padding:28px 24px 28px 0;border-left:0}
   .pains li:nth-child(even),.minis li:nth-child(even){padding-left:24px;border-left:1px solid var(--rule)}
   .minis li:nth-child(even){border-left-color:#D3DAE3}
@@ -418,6 +432,8 @@ footer{background:#0A1320;color:var(--soft);font-size:15px;padding:64px 0 36px}
   .founder{grid-template-columns:1fr;gap:18px;padding:32px 0 40px}
   .founder .ini{width:52px;height:52px;font-size:20px;border-radius:14px}
   .pains,.minis{grid-template-columns:1fr}
+  .duo>div{padding:26px 22px 28px}
+  .duo .btn{width:100%}
   .pains li,.pains li:nth-child(even),.minis li,.minis li:nth-child(even){padding:24px 0;border-left:0}
   .pains .ic{margin-bottom:12px}
   .feat{padding:40px 0;gap:28px}
@@ -708,6 +724,23 @@ footer{background:#0A1320;color:var(--soft);font-size:15px;padding:64px 0 36px}
       </div>
     </div>
 
+    <div class="duo">
+      <div id="facture-electronique">
+        <div class="st"><span class="pill mint">Factur-X disponible</span><span class="pill sun">Envoi par plateforme agréée : bientôt</span></div>
+        <h3>Prêt pour la facture électronique</h3>
+        <p>Chaque facture émise peut être téléchargée au format Factur-X : un PDF qui contient les données structurées lues par les plateformes de facturation électronique.</p>
+        <ul class="chk"><li>Format Factur-X (profil EN 16931) sur chaque facture et chaque avoir émis</li><li>Une facture émise est figée, un avoir la corrige</li><li>La transmission par une plateforme agréée est en cours de mise en place</li></ul>
+        <p class="after">Une question sur la réforme&nbsp;? <a href="mailto:contact@gokaarz.fr?subject=Facture%20%C3%A9lectronique%20avec%20Kaarz" data-track="contact:efacture">Écrivez-nous</a>.</p>
+      </div>
+      <div id="reprise-clients">
+        <div class="st"><span class="pill blue">Service proposé par l'équipe Kaarz</span></div>
+        <h3>Votre fichier clients, repris pour vous</h3>
+        <p>Vous avez déjà vos clients dans un tableur ou un autre logiciel&nbsp;? Envoyez-nous votre fichier, nous nous occupons de le reprendre dans Kaarz.</p>
+        <ul class="chk"><li>Excel, CSV ou export de votre logiciel actuel</li><li>Pas de ressaisie, vous retrouvez vos clients à l'ouverture</li><li>Une demande par e-mail, nous revenons vers vous</li></ul>
+        <a class="btn" href="mailto:contact@gokaarz.fr?subject=Reprise%20de%20mon%20fichier%20clients&body=Bonjour%2C%0A%0AJe%20souhaite%20reprendre%20mes%20clients%20dans%20Kaarz.%20Mon%20fichier%20est%20en%20pi%C3%A8ce%20jointe.%0A%0AMon%20garage%20%3A%20" data-track="cta:reprise-clients" data-ev="secondary" style="margin-top:24px">Envoyer mon fichier clients</a>
+      </div>
+    </div>
+
     <ul class="minis">
       <li><h3>Stock et seuil d'alerte</h3><p>Le stock par référence, et les pièces à recommander avant qu'elles manquent.</p></li>
       <li><h3>Le journal des ventes pour votre comptable</h3><p>Une ligne par facture, la TVA taux par taux, dans un fichier Excel prêt à envoyer.</p></li>
@@ -816,6 +849,7 @@ footer{background:#0A1320;color:var(--soft);font-size:15px;padding:64px 0 36px}
           <li>Clients et véhicules, recherche par plaque</li>
           <li>Ordres de réparation et suivi de l'atelier</li>
           <li>Devis, factures et avoirs, envoyés par e-mail en PDF</li>
+          <li>Export Factur-X des factures et avoirs émis</li>
           <li>Agenda avec une ligne par mécanicien</li>
           <li>Stock avec seuil d'alerte</li>
           <li>Tableau de bord et journal des ventes pour le comptable</li>
@@ -847,7 +881,8 @@ footer{background:#0A1320;color:var(--soft);font-size:15px;padding:64px 0 36px}
     <details class="q"><summary>Existe-t-il un accompagnement&nbsp;?</summary><div class="a"><p>Oui. Le guide « Bien démarrer » est dans l'appli, et la rubrique Messages vous permet d'écrire directement à l'équipe Kaarz. Vous pouvez aussi nous joindre à contact@gokaarz.fr.</p></div></details>
     <details class="q"><summary>Faut-il une carte bancaire pour l'essai&nbsp;?</summary><div class="a"><p>Non. L'essai de 14 jours se fait sans carte bancaire. À la fin, vous choisissez de continuer ou non : rien n'est facturé sans votre accord.</p></div></details>
     <details class="q"><summary>Les factures sont-elles en règle&nbsp;?</summary><div class="a"><p>Elles reprennent les mentions obligatoires : vos informations d'entreprise, celles du client, la TVA, les conditions de paiement et votre IBAN. Elles sont numérotées à la suite, et une facture émise ne peut plus être modifiée : on la corrige par un avoir. Faites tout de même valider vos mentions par votre comptable.</p></div></details>
-    <details class="q"><summary>J'ai déjà un logiciel ou un tableur.</summary><div class="a"><p>Kaarz fonctionne seul, sans branchement à installer. Le plus simple est de commencer avec vos prochains clients, puis d'ajouter les autres au fil de leurs visites.</p></div></details>
+    <details class="q"><summary>J'ai déjà un logiciel ou un tableur. Puis-je récupérer mes clients&nbsp;?</summary><div class="a"><p>Kaarz fonctionne seul, sans branchement à installer. Pour vos clients, envoyez-nous votre fichier (Excel, CSV ou export de votre logiciel) à <a href="mailto:contact@gokaarz.fr?subject=Reprise%20de%20mon%20fichier%20clients" data-track="contact:faq-reprise">contact@gokaarz.fr</a> : nous nous occupons de le reprendre. Il n'y a pas de bouton d'import dans l'appli pour l'instant.</p></div></details>
+    <details class="q"><summary>Et la facture électronique&nbsp;?</summary><div class="a"><p>Chaque facture et chaque avoir émis peut être téléchargé au format Factur-X, le format de la facture électronique en France. La transmission par une plateforme agréée est en cours de mise en place dans Kaarz : elle n'est pas encore disponible.</p><p>Pour savoir où vous en êtes de la réforme, rapprochez-vous aussi de votre comptable.</p></div></details>
   </div>
 </section>
 
