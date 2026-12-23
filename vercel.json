@@ -1,10 +1,13 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/organisation", "destination": "/index.html" },
-    { "source": "/gain-de-temps", "destination": "/index.html" },
-    { "source": "/clients", "destination": "/index.html" },
-    { "source": "/suivi", "destination": "/index.html" },
-    { "source": "/pilotage", "destination": "/index.html" }
+    { "source": "/organisation", "destination": "/" },
+    { "source": "/gain-de-temps", "destination": "/" },
+    { "source": "/clients", "destination": "/" },
+    { "source": "/suivi", "destination": "/" },
+    { "source": "/pilotage", "destination": "/" }
+  ],
+  "headers": [
+    { "source": "/(img|fonts|video)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }] }
   ]
 }
