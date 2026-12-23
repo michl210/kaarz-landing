@@ -6,5 +6,8 @@
     { "source": "/clients", "destination": "/index.html" },
     { "source": "/suivi", "destination": "/index.html" },
     { "source": "/pilotage", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/(img|fonts|video)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }] }
   ]
 }

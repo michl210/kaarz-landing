@@ -4,14 +4,28 @@ Site vitrine statique (un seul `index.html`, sans build), déployé sur Vercel.
 
 ## Modifier la page
 
-- **Variantes par angle publicitaire** : `/organisation`, `/gain-de-temps`, `/clients`, `/suivi`, `/pilotage` (ou `?angle=…`). Les textes du hero sont dans l'objet `ANGLES` de `index.html`. Pour un nouvel angle : une entrée dans `ANGLES` et une ligne dans `vercel.json`.
-- **Vidéo de démo** : déposer le MP4 dans `/video/`, puis renseigner `VIDEO = {src, poster}`. Elle remplace alors la démo interactive.
+- **Sections**, dans l'ordre : hero, démonstration (`#fonctionnalites`), problèmes, étapes (`#comment`), bénéfices, tarifs (`#tarif`), questions (`#faq`), appel final.
+- **Captures** (`img/`) : ce sont de vraies captures de l'appli, avec des données d'exemple. Chaque écran existe en `-1600` et `-960` (ordinateur) et `-tel-640` (téléphone). Ne jamais y mettre de vrai client.
+- **Vidéo de démo** (`video/`) : un fichier pour ordinateur et un pour téléphone, chargés seulement au clic (constante `VIDEO`).
+- **Police** : Archivo variable, réduite aux caractères français, hébergée dans `fonts/`.
+- **Tarifs** : les prix sont dans les attributs `data-m` (mensuel) et `data-y` (annuel), et dans les données structurées en tête de page. Ils doivent rester égaux à ceux de l'appli (`src/lib/plans.ts` du dépôt kaarz).
+- **FAQ** : chaque question existe deux fois, dans la page et dans le bloc JSON-LD `FAQPage`. Modifier les deux.
+- **Variantes par angle publicitaire** : `/organisation`, `/gain-de-temps`, `/clients`, `/suivi`, `/pilotage` (ou `?angle=…`). Les textes du hero sont dans l'objet `ANGLES`. Pour un nouvel angle : une entrée dans `ANGLES` et une ligne dans `vercel.json`.
 - **Google Analytics 4** : renseigner `GA4_ID` (chargé seulement après « Accepter » ; le bandeau le mentionne alors tout seul).
-- **Vraies captures** : chaque écran reconstitué est un bloc HTML commenté, remplaçable par une `<img>`.
-- **Avis clients** : emplacement commenté dans la section réassurance, à remplir seulement avec de vrais témoignages.
 
 ## Mesure
 
-Chaque CTA porte `data-track` (nom dans la mesure Kaarz) et `data-ev` (`primary`, `secondary`, `pricing`).
-Événements : `cta_primary_click`, `cta_secondary_click`, `pricing_click`, `video_play`, `form_start`, `form_submit`
-(un `<form data-form="nom">` les déclenche). Envoyés à `dataLayer`, à Meta (événements personnalisés) et à GA4 après consentement.
+Chaque lien ou bouton suivi porte `data-track` (nom dans la mesure Kaarz) et, pour les CTA, `data-ev` (`primary`, `secondary`, `pricing`).
+Dans l'admin, tout nom qui commence par `cta:` compte comme un clic vers l'essai : ne pas utiliser ce préfixe pour autre chose.
+
+| Ce qu'on mesure | Où |
+| --- | --- |
+| Page vue, temps passé | mesure Kaarz (`view`, `leave`) |
+| Défilement 25, 50, 75, 90, 100 % | mesure Kaarz (`scroll`), `scroll_depth` dans `dataLayer` et GA4 |
+| CTA principal | `cta:*`, `cta_primary_click` |
+| Démonstration | `demo:*`, `cta_secondary_click`, `video_play` au premier lancement |
+| Clic par offre | `cta:pricing-solo`, `cta:pricing-atelier` (une fois par visite), `pricing_click` |
+| Inscription terminée | dans l'appli (`StartTrial` côté Meta, inscriptions dans l'admin) |
+
+Meta et GA4 ne reçoivent rien avant « Accepter ».
+L'API `/api/t` n'accepte que les types `view`, `click`, `scroll`, `leave` et `consent` : tout autre type fait rejeter le lot.
