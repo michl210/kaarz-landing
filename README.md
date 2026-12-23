@@ -27,5 +27,6 @@ Dans l'admin, tout nom qui commence par `cta:` compte comme un clic vers l'essai
 | Clic par offre | `cta:pricing-solo`, `cta:pricing-atelier` (une fois par visite), `pricing_click` |
 | Inscription terminée | dans l'appli (`StartTrial` côté Meta, inscriptions dans l'admin) |
 
+Ne pas compter ses propres visites : ouvrir une fois `https://app.gokaarz.fr/moi` dans chaque navigateur (annuler : `/moi?compter=1`). Le cookie `kz_moi` coupe la mesure et les pixels.
 Meta et GA4 ne reçoivent rien avant « Accepter ».
 L'API `/api/t` n'accepte que les types `view`, `click`, `scroll`, `leave` et `consent` : tout autre type fait rejeter le lot.

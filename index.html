@@ -729,12 +729,16 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
   }
   var choice=null;try{choice=JSON.parse(get('kz_consent')||'null')}catch(e){}
   if(choice&&!(Date.now()-choice.t<TTL)){choice=null;del('kz_consent');del('kz_vid')}
+  /* kz_moi : navigateur exclu des visites par https://app.gokaarz.fr/moi. Ni mesure, ni pixel, ni bandeau. */
+  var off=/(?:^|; )kz_moi=1(?:;|$)/.test(document.cookie);
+  if(off)choice=null;
   var vid=choice&&choice.v==='accept'?get('kz_vid'):null;
   if(choice&&choice.v==='accept'&&!vid){vid=uuid();put('kz_vid',vid)}
 
   /* pixel Meta : jamais chargé avant « Accepter » */
   var PIXEL='1714285153081115';
   function pixel(){
+    if(off)return;
     if(window.fbq){fbq('consent','grant');return}
     var f=window.fbq=window._fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};
     f.push=f;f.loaded=true;f.version='2.0';f.queue=[];
@@ -747,7 +751,7 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
   var GA4_ID='';
   if(GA4_ID)document.getElementById('kzGaTxt').hidden=false;
   function ga4(){
-    if(!GA4_ID||window.gtag)return;
+    if(off||!GA4_ID||window.gtag)return;
     window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
     var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID;document.head.appendChild(s);
     gtag('js',new Date());gtag('config',GA4_ID,{anonymize_ip:true});
@@ -784,7 +788,7 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
     if(!(navigator.sendBeacon&&navigator.sendBeacon(API,body)))fetch(API,{method:'POST',body:body,keepalive:true,mode:'no-cors'}).catch(function(){});
     if(queue.length)flush();
   }
-  function track(kind,extra){var e={kind:kind,path:path};for(var k in extra)e[k]=extra[k];queue.push(e);if(queue.length>=10)flush()}
+  function track(kind,extra){if(off)return;var e={kind:kind,path:path};for(var k in extra)e[k]=extra[k];queue.push(e);if(queue.length>=10)flush()}
 
   /* Événements de conversion, envoyés au même moment à :
      - la mesure Kaarz (toujours, anonyme sans consentement) sous forme de clic nommé ;
@@ -871,7 +875,7 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
   document.getElementById('kzYes').addEventListener('click',function(){decide('accept')});
   document.getElementById('kzNo').addEventListener('click',function(){decide('refuse')});
   document.getElementById('kzCookies').addEventListener('click',function(){cc.hidden=false;document.getElementById('kzNo').focus()});
-  if(!choice)cc.hidden=false;
+  if(!choice&&!off)cc.hidden=false;
 })();
 </script>
 </body>
