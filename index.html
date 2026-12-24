@@ -728,7 +728,9 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
     return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
   }
   var choice=null;try{choice=JSON.parse(get('kz_consent')||'null')}catch(e){}
-  if(choice&&!(Date.now()-choice.t<TTL)){choice=null;del('kz_consent');del('kz_vid')}
+  /* mc=0 seulement si le visiteur a répondu (refus ou accord expiré) : sans réponse, l'appli garde l'accord déjà reçu */
+  var asked=!!choice;
+  if(choice&&!(Date.now()-choice.t<TTL)){choice=null;del('kz_vid')}
   /* kz_moi : navigateur exclu des visites par https://app.gokaarz.fr/moi. Ni mesure, ni pixel, ni bandeau. */
   var off=/(?:^|; )kz_moi=1(?:;|$)/.test(document.cookie);
   if(off)choice=null;
@@ -817,7 +819,7 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
       for(var k in utm)u.searchParams.set(k,utm[k]);
       if(ref)u.searchParams.set('ref',ref);else u.searchParams.delete('ref');
       if(vid)u.searchParams.set('lpv',vid);else u.searchParams.delete('lpv');
-      u.searchParams.set('mc',vid?'1':'0');
+      if(vid||asked)u.searchParams.set('mc',vid?'1':'0');else u.searchParams.delete('mc');
       if(vid&&q.get('fbclid'))u.searchParams.set('fbclid',q.get('fbclid').slice(0,500));else u.searchParams.delete('fbclid');
       a.href=u.toString();
     });
@@ -867,7 +869,7 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
   /* bandeau */
   var cc=document.getElementById('kzCc');
   function decide(v){
-    put('kz_consent',JSON.stringify({v:v,t:Date.now()}));
+    asked=true;put('kz_consent',JSON.stringify({v:v,t:Date.now()}));
     if(v==='accept'){vid=get('kz_vid')||uuid();put('kz_vid',vid);pixel();ga4()}else{vid=null;del('kz_vid');if(window.fbq)fbq('consent','revoke');if(window.gtag)gtag('consent','update',{analytics_storage:'denied'})}
     cc.hidden=true;decorate();
     var ce={name:v,referrer:ref||null,device:device};for(var k in utm)ce[k]=utm[k];track('consent',ce);flush();
