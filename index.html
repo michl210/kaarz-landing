@@ -817,6 +817,7 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
     [].forEach.call(document.querySelectorAll('a[href^="'+APP+'/signup"]'),function(a){
       var u=new URL(a.href);
       for(var k in utm)u.searchParams.set(k,utm[k]);
+      u.searchParams.set('lp','1'); // venu d'un bouton du site, pour l'entonnoir de l'admin (rien d'identifiant)
       if(ref)u.searchParams.set('ref',ref);else u.searchParams.delete('ref');
       if(vid)u.searchParams.set('lpv',vid);else u.searchParams.delete('lpv');
       if(vid||asked)u.searchParams.set('mc',vid?'1':'0');else u.searchParams.delete('mc');
@@ -829,7 +830,7 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
   var view={referrer:ref||null,device:device};for(var k in utm)view[k]=utm[k];
   track('view',view);flush();
 
-  var seenOffer={};
+  var seenOffer={},tried=0;
   document.addEventListener('click',function(e){
     var el=e.target.closest&&e.target.closest('a,button,summary,[data-track]');
     if(!el||el.closest('#kzCc'))return;
@@ -842,7 +843,10 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
     }
     // Essais par offre : un seul clic compté par offre et par visite, pour compter des visiteurs
     if(name.indexOf('cta:pricing-')===0){if(seenOffer[name])return;seenOffer[name]=1}
-    track('click',{name:name.slice(0,120)});
+    var extra={name:name.slice(0,120)};
+    // Boutons d'essai : value 1 au premier clic de la visite, 0 ensuite, pour compter des visites et non des clics
+    if(name.indexOf('cta:')===0){extra.value=tried?0:1;tried=1}
+    track('click',extra);
     [el.getAttribute('data-ev'),el.getAttribute('data-ev2')].forEach(function(t){if(EVN[t])kzEvent(EVN[t],{label:name})});
     if(el.tagName==='A')flush();
   },true);
