@@ -732,7 +732,8 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
   var asked=!!choice;
   if(choice&&!(Date.now()-choice.t<TTL)){choice=null;del('kz_vid')}
   /* kz_moi : navigateur exclu des visites par https://app.gokaarz.fr/moi. Ni mesure, ni pixel, ni bandeau. */
-  var off=/(?:^|; )kz_moi=1(?:;|$)/.test(document.cookie);
+  /* kz_moi ou navigateur piloté par un robot : rien n'est compté */
+  var off=!!navigator.webdriver||/(?:^|; )kz_moi=1(?:;|$)/.test(document.cookie);
   if(off)choice=null;
   var vid=choice&&choice.v==='accept'?get('kz_vid'):null;
   if(choice&&choice.v==='accept'&&!vid){vid=uuid();put('kz_vid',vid)}
@@ -832,6 +833,7 @@ var VIDEO={ordinateur:'/video/demo-ordinateur.mp4',telephone:'/video/demo-teleph
 
   var seenOffer={},tried=0;
   document.addEventListener('click',function(e){
+    if(!e.isTrusted)return; /* clic déclenché par un script, pas par une personne */
     var el=e.target.closest&&e.target.closest('a,button,summary,[data-track]');
     if(!el||el.closest('#kzCc'))return;
     var name=el.getAttribute('data-track');
