@@ -24,7 +24,7 @@ Dans l'admin, tout nom qui commence par `cta:` compte comme un clic vers l'essai
 | Défilement 25, 50, 75, 90, 100 % | mesure Kaarz (`scroll`), `scroll_depth` dans `dataLayer` et GA4 |
 | CTA principal | `cta:*`, `cta_primary_click` |
 | Démonstration | `demo:*`, `cta_secondary_click`, `video_play` au premier lancement |
-| Clic par offre | `cta:pricing-solo`, `cta:pricing-atelier` (une fois par visite), `pricing_click` |
+| Clic par offre | `cta:pricing-solo`, `cta:pricing-atelier`, `cta:pricing-premium` (une fois par visite), `pricing_click` |
 | Inscription terminée | dans l'appli (`StartTrial` côté Meta, inscriptions dans l'admin) |
 
 Ne pas compter ses propres visites : ouvrir une fois `https://app.gokaarz.fr/moi` dans chaque navigateur (annuler : `/moi?compter=1`). Le cookie `kz_moi` coupe la mesure et les pixels.
